@@ -1,5 +1,0 @@
-Markdown>=3.5,<4
-Pygments>=2.17,<3
-opencc-python-reimplemented>=0.1.7,<0.2
-beautifulsoup4>=4.12,<5
-PyYAML>=6,<7

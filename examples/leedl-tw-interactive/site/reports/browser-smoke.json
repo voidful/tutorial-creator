@@ -1,0 +1,22 @@
+{
+  "desktop": {
+    "status": "pass",
+    "chapter_links": 20,
+    "search": "pass",
+    "progress": "pass",
+    "screenshot": "/mnt/data/leedl-work/leedl-tw-preview-desktop.png"
+  },
+  "mobile": {
+    "status": "pass",
+    "navigation": "pass",
+    "screenshot": "/mnt/data/leedl-work/leedl-tw-preview-mobile.png"
+  },
+  "no_javascript": {
+    "status": "pass",
+    "chapter_links": 20,
+    "static_chapter": "pass"
+  },
+  "external_requests": [],
+  "console_errors": [],
+  "status": "pass"
+}

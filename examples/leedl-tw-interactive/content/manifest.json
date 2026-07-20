@@ -1,0 +1,405 @@
+{
+  "schema_version": "1.1",
+  "title": "李宏毅深度學習課程。臺灣繁體中文互動版",
+  "locale": "zh-Hant-TW",
+  "audience": "具備高中數學與基礎 Python 經驗的深度學習初學者",
+  "editorial_scope": "20 個網站章節均以臺灣繁體中文重新編排並逐句檢查。內容是非商業教學改寫，不是原書逐字轉錄。",
+  "source": {
+    "repository": "https://github.com/datawhalechina/leedl-tutorial",
+    "repository_snapshot": "42006a081f7bd9b977bd830cc6baa9c83b1dfa07",
+    "release": "v1.2.4",
+    "release_date": "2025-06-13",
+    "release_commit": "6ce7c72",
+    "license": "CC BY-NC-SA 4.0",
+    "adaptation": "20 章編輯校訂繁中教學重編稿。依官方章節主題重新組織，非逐字轉錄。"
+  },
+  "references": [
+    {
+      "repository": "https://github.com/voidful/tutorial-creator",
+      "commit": "567cd45b7b84c0e5d10887cef6daee27b4cf035c",
+      "role": "互動教材與可追溯性規格"
+    },
+    {
+      "repository": "https://github.com/voidful/hung-yi-lee-skill",
+      "commit": "50aa2823cee651ecd9fbfb56cb66455bb8e3a7b3",
+      "role": "教學節奏與術語說明方式"
+    },
+    {
+      "repository": "https://github.com/voidful/michelin",
+      "commit": "c6aded0bc9f9b43875a738d38a708e0e04c39408",
+      "role": "臺灣繁體中文與編輯規範"
+    }
+  ],
+  "editorial": {
+    "reviewer": "GPT-5.6 Pro editorial pass",
+    "independent_human_review": false,
+    "complete_book_page_alignment": false
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "slug": "machine-learning-foundations",
+      "title": "第 1 章　機器學習基礎",
+      "file": "01-machine-learning-foundations.md",
+      "topics": [
+        "data",
+        "optimization",
+        "evaluation"
+      ],
+      "source_sections": [
+        "機器學習基礎"
+      ],
+      "objectives": [
+        "把機器學習寫成模型、損失與最佳化三個部分",
+        "區分訓練表現與未見資料上的泛化",
+        "用簡單基準定位資料或模型問題"
+      ]
+    },
+    {
+      "id": "ch02",
+      "slug": "practical-methodology",
+      "title": "第 2 章　實作方法論",
+      "file": "02-practical-methodology.md",
+      "topics": [
+        "evaluation",
+        "data",
+        "optimization"
+      ],
+      "source_sections": [
+        "實作方法論"
+      ],
+      "objectives": [
+        "建立可重現的資料與實驗切分",
+        "用學習曲線診斷擬合不足與過度擬合",
+        "把錯誤分析轉成下一個可檢驗實驗"
+      ]
+    },
+    {
+      "id": "ch03",
+      "slug": "deep-learning-foundations",
+      "title": "第 3 章　深度學習基礎",
+      "file": "03-deep-learning-foundations.md",
+      "topics": [
+        "optimization",
+        "evaluation"
+      ],
+      "source_sections": [
+        "深度學習基礎"
+      ],
+      "objectives": [
+        "追蹤反向傳播與梯度更新",
+        "區分鞍點、數值不穩定與泛化問題",
+        "說明啟用函數、初始化與正規化的角色"
+      ]
+    },
+    {
+      "id": "ch04",
+      "slug": "convolutional-neural-networks",
+      "title": "第 4 章　卷積神經網路",
+      "file": "04-convolutional-neural-networks.md",
+      "topics": [
+        "vision"
+      ],
+      "source_sections": [
+        "卷積神經網路"
+      ],
+      "objectives": [
+        "說明局部連接與參數共享的歸納偏置",
+        "計算卷積輸出的形狀與感受野",
+        "判斷卷積模型是否學到背景捷徑"
+      ]
+    },
+    {
+      "id": "ch05",
+      "slug": "recurrent-neural-networks",
+      "title": "第 5 章　循環神經網路",
+      "file": "05-recurrent-neural-networks.md",
+      "topics": [
+        "sequence"
+      ],
+      "source_sections": [
+        "循環神經網路"
+      ],
+      "objectives": [
+        "說明隱藏狀態如何累積歷史資訊",
+        "辨認梯度消失與梯度爆炸",
+        "比較 RNN、LSTM 與平行序列模型"
+      ]
+    },
+    {
+      "id": "ch06",
+      "slug": "self-attention",
+      "title": "第 6 章　自注意力機制",
+      "file": "06-self-attention.md",
+      "topics": [
+        "attention",
+        "transformer"
+      ],
+      "source_sections": [
+        "自注意力機制"
+      ],
+      "objectives": [
+        "從 Query、Key、Value 計算簡化注意力",
+        "說明縮放、遮罩與多頭設計的作用",
+        "區分注意力權重與因果解釋"
+      ]
+    },
+    {
+      "id": "ch07",
+      "slug": "transformer",
+      "title": "第 7 章　Transformer",
+      "file": "07-transformer.md",
+      "topics": [
+        "transformer",
+        "attention",
+        "sequence"
+      ],
+      "source_sections": [
+        "Transformer"
+      ],
+      "objectives": [
+        "追蹤 Transformer 區塊的資料流",
+        "說明位置資訊、殘差連接與層正規化",
+        "分析長序列的運算與記憶體成本"
+      ]
+    },
+    {
+      "id": "ch08",
+      "slug": "generative-models-and-gan",
+      "title": "第 8 章　生成模型與 GAN",
+      "file": "08-generative-models-and-gan.md",
+      "topics": [
+        "generative"
+      ],
+      "source_sections": [
+        "生成模型與 GAN"
+      ],
+      "objectives": [
+        "區分判別模型與生成模型",
+        "說明 GAN 的對抗目標與不穩定來源",
+        "以逼真度、多樣性與條件一致性評估生成結果"
+      ]
+    },
+    {
+      "id": "ch09",
+      "slug": "diffusion-models",
+      "title": "第 9 章　擴散模型",
+      "file": "09-diffusion-models.md",
+      "topics": [
+        "diffusion",
+        "generative"
+      ],
+      "source_sections": [
+        "擴散模型"
+      ],
+      "objectives": [
+        "描述前向加雜訊與反向生成程序",
+        "說明雜訊預測目標的直覺",
+        "分析取樣步數、品質與速度的取捨"
+      ]
+    },
+    {
+      "id": "ch10",
+      "slug": "self-supervised-learning",
+      "title": "第 10 章　自監督式學習",
+      "file": "10-self-supervised-learning.md",
+      "topics": [
+        "self-supervised",
+        "llm",
+        "tokenization"
+      ],
+      "source_sections": [
+        "自監督式學習"
+      ],
+      "objectives": [
+        "說明代理任務如何從未標註資料建立訊號",
+        "比較遮罩式、自迴歸與對比式目標",
+        "用遷移實驗評估表徵品質"
+      ]
+    },
+    {
+      "id": "ch11",
+      "slug": "autoencoders",
+      "title": "第 11 章　自動編碼器",
+      "file": "11-autoencoders.md",
+      "topics": [
+        "autoencoder",
+        "generative"
+      ],
+      "source_sections": [
+        "自動編碼器"
+      ],
+      "objectives": [
+        "說明編碼器、潛在表示與解碼器的關係",
+        "辨認直接複製輸入的退化解",
+        "比較一般、去雜訊與變分自動編碼器"
+      ]
+    },
+    {
+      "id": "ch12",
+      "slug": "adversarial-attacks",
+      "title": "第 12 章　對抗式攻擊",
+      "file": "12-adversarial-attacks.md",
+      "topics": [
+        "evaluation",
+        "vision"
+      ],
+      "source_sections": [
+        "對抗式攻擊"
+      ],
+      "objectives": [
+        "寫出受限制擾動的攻擊目標",
+        "區分白箱、黑箱與遷移式攻擊",
+        "檢查防禦是否只是遮蔽梯度"
+      ]
+    },
+    {
+      "id": "ch13",
+      "slug": "transfer-learning",
+      "title": "第 13 章　遷移學習與領域適應",
+      "file": "13-transfer-learning.md",
+      "topics": [
+        "finetuning",
+        "data",
+        "evaluation"
+      ],
+      "source_sections": [
+        "遷移學習與領域適應"
+      ],
+      "objectives": [
+        "區分任務轉移與領域轉移",
+        "說明領域適應中的分布差異",
+        "辨認負遷移與目標領域洩漏"
+      ]
+    },
+    {
+      "id": "ch14",
+      "slug": "reinforcement-learning",
+      "title": "第 14 章　強化學習",
+      "file": "14-reinforcement-learning.md",
+      "topics": [
+        "reinforcement",
+        "exploration"
+      ],
+      "source_sections": [
+        "強化學習"
+      ],
+      "objectives": [
+        "定義狀態、動作、回饋與報酬",
+        "比較價值式與策略式方法",
+        "分析探索、離線資料與評估偏誤"
+      ]
+    },
+    {
+      "id": "ch15",
+      "slug": "meta-learning",
+      "title": "第 15 章　後設學習",
+      "file": "15-meta-learning.md",
+      "topics": [
+        "finetuning",
+        "evaluation"
+      ],
+      "source_sections": [
+        "後設學習"
+      ],
+      "objectives": [
+        "把後設學習寫成任務分布上的最佳化問題",
+        "比較度量式與最佳化式方法",
+        "辨認任務切分造成的資料洩漏"
+      ]
+    },
+    {
+      "id": "ch16",
+      "slug": "continual-learning",
+      "title": "第 16 章　終身學習",
+      "file": "16-continual-learning.md",
+      "topics": [
+        "finetuning",
+        "evaluation"
+      ],
+      "source_sections": [
+        "終身學習"
+      ],
+      "objectives": [
+        "說明災難性遺忘的成因",
+        "比較正則化、重播與架構式方法",
+        "同時衡量新任務學習與舊任務遺忘"
+      ]
+    },
+    {
+      "id": "ch17",
+      "slug": "model-compression",
+      "title": "第 17 章　網路壓縮",
+      "file": "17-model-compression.md",
+      "topics": [
+        "compression"
+      ],
+      "source_sections": [
+        "網路壓縮"
+      ],
+      "objectives": [
+        "比較剪枝、量化與知識蒸餾",
+        "區分參數量、記憶體與實際延遲",
+        "檢查壓縮後的長尾與族群退化"
+      ]
+    },
+    {
+      "id": "ch18",
+      "slug": "explainable-machine-learning",
+      "title": "第 18 章　可解釋機器學習",
+      "file": "18-explainable-machine-learning.md",
+      "topics": [
+        "evaluation"
+      ],
+      "source_sections": [
+        "可解釋機器學習"
+      ],
+      "objectives": [
+        "區分局部解釋與全域解釋",
+        "辨認可讀性與忠實度的差異",
+        "以擾動與反事實測試解釋穩定性"
+      ]
+    },
+    {
+      "id": "ch19",
+      "slug": "chatgpt-and-llms",
+      "title": "第 19 章　ChatGPT 與大型語言模型",
+      "file": "19-chatgpt-and-llms.md",
+      "topics": [
+        "llm",
+        "post-training",
+        "retrieval",
+        "evaluation"
+      ],
+      "source_sections": [
+        "ChatGPT 與大型語言模型"
+      ],
+      "objectives": [
+        "說明下一詞元預測如何形成通用能力",
+        "區分預訓練、指令微調與偏好最佳化",
+        "評估幻覺、檢索、工具使用與推理聲明"
+      ]
+    },
+    {
+      "id": "ch20",
+      "slug": "paper-reading-lab",
+      "title": "第 20 章　論文閱讀與研究更新實驗室",
+      "file": "20-paper-reading-lab.md",
+      "topics": [
+        "paper-reading",
+        "evaluation",
+        "reinforcement",
+        "world-model",
+        "exploration"
+      ],
+      "source_sections": [
+        "論文閱讀與研究更新實驗室"
+      ],
+      "objectives": [
+        "把論文主張對應到直接證據",
+        "檢查基線公平性、消融與統計不確定性",
+        "分開記錄作者事實、推論、個人解讀與待驗證問題"
+      ]
+    }
+  ]
+}

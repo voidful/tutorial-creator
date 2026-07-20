@@ -1,0 +1,70 @@
+name: Deploy LeeDL Traditional Chinese interactive tutorial
+
+on:
+  push:
+    branches:
+      - main
+      - agent/leedl-zh-tw-interactive
+    paths:
+      - 'examples/leedl-tw-interactive/**'
+      - '.github/workflows/leedl-pages.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: leedl-pages
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: examples/leedl-tw-interactive/requirements.txt
+      - name: Install dependencies
+        working-directory: examples/leedl-tw-interactive
+        run: python -m pip install -r requirements.txt
+      - name: Run sentence-level editorial audit
+        working-directory: examples/leedl-tw-interactive
+        run: python scripts/editorial_audit.py
+      - name: Build website
+        working-directory: examples/leedl-tw-interactive
+        run: python scripts/build.py --source content
+      - name: Run deterministic checks
+        working-directory: examples/leedl-tw-interactive
+        run: python tests/check_build.py
+      - name: Check browser JavaScript syntax
+        working-directory: examples/leedl-tw-interactive
+        run: node --check site/assets/app.js
+      - name: Configure Pages
+        if: github.ref == 'refs/heads/main'
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: examples/leedl-tw-interactive/site
+          include-hidden-files: true
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

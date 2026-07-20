@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1.0",
+  "project": {
+    "id": "bradley-terry-tutorial",
+    "title": "Preference Models, Interactive Edition",
+    "source_language": "en",
+    "ui_locale": "en-US",
+    "visibility": "local-only",
+    "output_mode": "tutorialized"
+  },
+  "sources": [
+    {
+      "id": "synthetic-book",
+      "type": "pdf",
+      "path": "fixtures/synthetic-book/book.pdf",
+      "version": "synthetic-book-v1",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "rights_manifest": "manifests/rights-manifest.yaml",
+      "priority": 1,
+      "notes": "Illustrative manifest for an original synthetic fixture."
+    }
+  ],
+  "audience": {
+    "description": "Technical learners familiar with basic probability and functions.",
+    "level": "introductory technical",
+    "prerequisites": [
+      "Basic probability",
+      "Functions and graphs"
+    ],
+    "accessibility_needs": []
+  },
+  "scope": {
+    "mode": "vertical-slice",
+    "chapters": [
+      "ch01"
+    ],
+    "translation_target": null
+  },
+  "build": {
+    "deployment": "static",
+    "offline": true,
+    "private_use": true,
+    "commercial": false,
+    "search": true,
+    "progress_storage": "local"
+  },
+  "assumptions": [
+    "The checked-in example describes an original synthetic source; it is not a real extracted book."
+  ]
+}

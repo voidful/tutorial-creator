@@ -1,0 +1,309 @@
+{
+  "schema_version": "0.1.0",
+  "book_id": "synthetic-book",
+  "audience": {
+    "description": "Technical learners familiar with basic probability and functions.",
+    "prerequisites": [
+      "Basic probability",
+      "Functions and graphs"
+    ]
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "Preference Models",
+      "thesis": "Pairwise preference probability is controlled by the scaled difference between two rewards, not by their absolute level.",
+      "estimated_minutes": 35,
+      "prerequisites": [
+        "Basic probability",
+        "Function composition"
+      ],
+      "objectives": [
+        {
+          "id": "obj-bt-calculate",
+          "text": "Calculate pairwise preference probability from two scalar rewards and a temperature.",
+          "evidence": "Worked calculation and numeric retrieval item."
+        },
+        {
+          "id": "obj-bt-invariance",
+          "text": "Explain and verify common-shift invariance.",
+          "evidence": "Prediction followed by a parameter comparison."
+        },
+        {
+          "id": "obj-bt-swap",
+          "text": "Explain why swapping the compared responses produces the complementary probability.",
+          "evidence": "Swap property check."
+        },
+        {
+          "id": "obj-bt-saturation",
+          "text": "Predict how temperature and large reward gaps affect sigmoid saturation.",
+          "evidence": "Curve observation and transfer task."
+        },
+        {
+          "id": "obj-bt-misconception",
+          "text": "Diagnose the misconception that absolute reward magnitude controls certainty.",
+          "evidence": "Misconception explanation item."
+        }
+      ],
+      "concepts": [
+        {
+          "id": "concept-scalar-reward",
+          "title": "Scalar reward",
+          "kind": "quantitative",
+          "source_ids": [
+            "synthetic/ch01/p2/paragraph-001"
+          ],
+          "misconceptions": [
+            "Rewards from unrelated comparisons are necessarily globally calibrated."
+          ]
+        },
+        {
+          "id": "concept-pairwise-preference",
+          "title": "Pairwise preference",
+          "kind": "quantitative",
+          "source_ids": [
+            "synthetic/ch01/p2/paragraph-001",
+            "synthetic/ch01/p3/equation-001"
+          ],
+          "misconceptions": []
+        },
+        {
+          "id": "concept-logit-difference",
+          "title": "Scaled reward difference",
+          "kind": "quantitative",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p3/paragraph-002"
+          ],
+          "misconceptions": [
+            "The two absolute rewards enter the sigmoid independently."
+          ]
+        },
+        {
+          "id": "concept-sigmoid",
+          "title": "Sigmoid mapping",
+          "kind": "quantitative",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p4/figure-001"
+          ],
+          "misconceptions": [
+            "The sigmoid changes at a constant rate."
+          ]
+        },
+        {
+          "id": "concept-common-shift-invariance",
+          "title": "Common-shift invariance",
+          "kind": "proof",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p3/paragraph-002"
+          ],
+          "misconceptions": [
+            "Adding the same positive constant to both rewards increases certainty."
+          ]
+        },
+        {
+          "id": "concept-numerical-saturation",
+          "title": "Numerical saturation",
+          "kind": "algorithm",
+          "source_ids": [
+            "synthetic/ch01/p4/figure-001",
+            "synthetic/ch01/p5/code-001"
+          ],
+          "misconceptions": [
+            "A naive exponential formula remains numerically safe for every finite input."
+          ]
+        }
+      ],
+      "dependency_edges": [
+        {
+          "from": "concept-scalar-reward",
+          "to": "concept-pairwise-preference",
+          "relation": "prerequisite"
+        },
+        {
+          "from": "concept-logit-difference",
+          "to": "concept-sigmoid",
+          "relation": "prerequisite"
+        },
+        {
+          "from": "concept-logit-difference",
+          "to": "concept-common-shift-invariance",
+          "relation": "supports"
+        },
+        {
+          "from": "concept-sigmoid",
+          "to": "concept-numerical-saturation",
+          "relation": "supports"
+        }
+      ],
+      "claims": [
+        {
+          "id": "claim-bt-formula",
+          "text": "The pairwise preference probability is the sigmoid of the temperature-scaled reward difference.",
+          "epistemic_status": "source",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001"
+          ],
+          "assumptions": []
+        },
+        {
+          "id": "claim-bt-shift",
+          "text": "Adding the same constant to both rewards leaves the pairwise probability unchanged.",
+          "epistemic_status": "source",
+          "source_ids": [
+            "synthetic/ch01/p3/paragraph-002",
+            "synthetic/ch01/p3/equation-001"
+          ],
+          "assumptions": []
+        },
+        {
+          "id": "claim-bt-swap",
+          "text": "Swapping the two rewards produces the complementary probability.",
+          "epistemic_status": "derived",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001"
+          ],
+          "assumptions": [
+            "The same positive temperature is used in both directions.",
+            "The identity sigmoid(x) + sigmoid(-x) = 1 is used."
+          ]
+        }
+      ],
+      "worked_examples": [
+        {
+          "id": "example-bt-gap-two",
+          "title": "A reward gap of two",
+          "steps": [
+            "Set winner reward to 2, loser reward to 0, and temperature to 1.",
+            "Compute the difference: delta = 2 - 0 = 2.",
+            "Scale the difference: delta / temperature = 2.",
+            "Evaluate sigmoid(2) = 1 / (1 + exp(-2)) approximately 0.8807970779.",
+            "Check that swapping the rewards gives approximately 0.1192029220 and the two values sum to one."
+          ],
+          "epistemic_status": "illustrative",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p3/paragraph-002"
+          ],
+          "assumptions": [
+            "Temperature is positive and equals one."
+          ]
+        }
+      ],
+      "misconceptions": [
+        {
+          "id": "misconception-absolute-magnitude",
+          "statement": "Adding 100 to both rewards increases preference certainty.",
+          "explanation": "The common offset cancels inside reward_winner - reward_loser, so the sigmoid input and probability remain unchanged.",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p3/paragraph-002"
+          ]
+        }
+      ],
+      "retrieval_items": [
+        {
+          "id": "check-bt-recall",
+          "kind": "recall",
+          "prompt": "What probability results when the two rewards are equal?",
+          "answer": "0.5",
+          "explanation": "Equal rewards give delta zero, and sigmoid(0) equals 0.5.",
+          "objective_ids": [
+            "obj-bt-calculate"
+          ],
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001"
+          ],
+          "remediation": "concept-sigmoid"
+        },
+        {
+          "id": "check-bt-explanation",
+          "kind": "explanation",
+          "prompt": "Why does adding the same constant to both rewards leave probability unchanged?",
+          "answer": "Because the common constant cancels in the reward difference before the sigmoid.",
+          "explanation": "The model depends on reward_winner - reward_loser, not on either absolute value by itself.",
+          "objective_ids": [
+            "obj-bt-invariance",
+            "obj-bt-misconception"
+          ],
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p3/paragraph-002"
+          ],
+          "remediation": "concept-common-shift-invariance"
+        },
+        {
+          "id": "check-bt-transfer",
+          "kind": "transfer",
+          "prompt": "At a fixed reward gap, what happens when temperature increases?",
+          "answer": "The scaled difference moves toward zero, so probability moves toward 0.5.",
+          "explanation": "Temperature divides the reward difference before the sigmoid.",
+          "objective_ids": [
+            "obj-bt-saturation"
+          ],
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p4/figure-001"
+          ],
+          "remediation": "concept-logit-difference"
+        }
+      ],
+      "transfer_tasks": [
+        {
+          "id": "transfer-bt-temperature",
+          "prompt": "Compare two systems with the same reward difference but temperatures 0.5 and 2. Predict which produces a probability farther from 0.5 and justify the result.",
+          "objective_ids": [
+            "obj-bt-calculate",
+            "obj-bt-saturation"
+          ]
+        }
+      ],
+      "interaction_candidates": [
+        {
+          "id": "bradley-terry-explorer",
+          "concept_ids": [
+            "concept-pairwise-preference",
+            "concept-sigmoid",
+            "concept-common-shift-invariance"
+          ],
+          "learning_question": "How do reward difference, temperature, common shifts, and swapping affect pairwise probability?",
+          "scores": {
+            "concept_centrality": 3,
+            "causal_manipulability": 3,
+            "misconception_risk": 2,
+            "feedback_immediacy": 2,
+            "implementation_risk": 1
+          },
+          "total": 9,
+          "decision": "core-lab"
+        }
+      ],
+      "summary": [
+        "Pairwise probability is a sigmoid of scaled reward difference.",
+        "A common reward offset leaves the probability unchanged.",
+        "Swapping the compared rewards produces the complementary probability.",
+        "Temperature controls how sharply reward differences affect probability."
+      ],
+      "glossary": [
+        {
+          "term": "Reward difference",
+          "definition": "The winner reward minus the loser reward for one comparison.",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001"
+          ]
+        },
+        {
+          "term": "Sigmoid",
+          "definition": "A function mapping a real-valued input to a probability between zero and one.",
+          "source_ids": [
+            "synthetic/ch01/p3/equation-001",
+            "synthetic/ch01/p4/figure-001"
+          ]
+        }
+      ]
+    }
+  ],
+  "human_review_items": []
+}

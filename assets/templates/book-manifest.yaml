@@ -1,0 +1,41 @@
+schema_version: "0.1.0"
+
+project:
+  id: unresolved-project
+  title: "UNRESOLVED: tutorial title"
+  source_language: "UNRESOLVED"
+  ui_locale: "UNRESOLVED"
+  visibility: local-only
+  output_mode: tutorialized
+
+sources:
+  - id: unresolved-source
+    type: pdf
+    path: "sources/UNRESOLVED.pdf"
+    version: "UNRESOLVED"
+    sha256: "UNRESOLVED"
+    rights_manifest: "manifests/rights-manifest.yaml"
+    priority: 1
+    notes: "Replace every UNRESOLVED value after source preflight."
+
+audience:
+  description: "UNRESOLVED: target learner"
+  level: "UNRESOLVED"
+  prerequisites: []
+  accessibility_needs: []
+
+scope:
+  mode: vertical-slice
+  chapters: []
+  translation_target: null
+
+build:
+  deployment: static
+  offline: true
+  private_use: true
+  commercial: false
+  search: true
+  progress_storage: local
+
+assumptions:
+  - "Rights are unresolved; do not create a public build."

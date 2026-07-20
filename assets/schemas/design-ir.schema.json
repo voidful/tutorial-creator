@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tutorial-creator.local/schemas/0.1.0/design-ir.schema.json",
+  "title": "Tutorial Creator Design IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "tokens",
+    "typography",
+    "spacing",
+    "modes",
+    "page_roles",
+    "density_budgets",
+    "component_states",
+    "motion",
+    "accessibility",
+    "prohibited_patterns"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "tokens": {
+      "type": "object",
+      "minProperties": 8,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "font_stack_body",
+        "font_stack_mono",
+        "reading_line_length",
+        "scale"
+      ],
+      "properties": {
+        "font_stack_body": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "font_stack_mono": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "reading_line_length": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    "spacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_px", "scale"],
+      "properties": {
+        "base_px": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "scale": {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "modes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["orientation", "reading", "instrument"],
+      "properties": {
+        "orientation": {
+          "$ref": "#/$defs/mode"
+        },
+        "reading": {
+          "$ref": "#/$defs/mode"
+        },
+        "instrument": {
+          "$ref": "#/$defs/mode"
+        }
+      }
+    },
+    "page_roles": {
+      "type": "object",
+      "minProperties": 3,
+      "additionalProperties": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "density_budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orientation_primary_anchors",
+        "reading_competing_asides",
+        "instrument_primary_controls"
+      ],
+      "properties": {
+        "orientation_primary_anchors": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "reading_competing_asides": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "instrument_primary_controls": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        }
+      }
+    },
+    "component_states": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "enum": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "error",
+          "loading",
+          "committed",
+          "correct",
+          "incorrect",
+          "remediation"
+        ]
+      }
+    },
+    "motion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["default_ms", "reduced_motion"],
+      "properties": {
+        "default_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "reduced_motion": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "touch_target_px",
+        "zoom_percent",
+        "focus",
+        "non_color",
+        "chart_alternative"
+      ],
+      "properties": {
+        "target": {
+          "const": "WCAG 2.2 AA"
+        },
+        "touch_target_px": {
+          "type": "integer",
+          "minimum": 44
+        },
+        "zoom_percent": {
+          "type": "integer",
+          "minimum": 200
+        },
+        "focus": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "non_color": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "chart_alternative": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    },
+    "prohibited_patterns": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "$ref": "#/$defs/nonempty"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["purpose", "layout_family", "constraints"],
+      "properties": {
+        "purpose": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "layout_family": {
+          "$ref": "#/$defs/id"
+        },
+        "constraints": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        }
+      }
+    }
+  }
+}

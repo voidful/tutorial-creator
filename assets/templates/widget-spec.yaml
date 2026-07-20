@@ -1,0 +1,73 @@
+schema_version: "0.1.0"
+id: unresolved-interaction
+chapter_id: ch-unresolved
+type: parameter-explorer
+title: "UNRESOLVED: interaction title"
+learning_goal: "UNRESOLVED: observable learner capability"
+
+concept_ids:
+  - concept-unresolved
+objective_ids:
+  - objective-unresolved
+source_ids:
+  - REPLACE-WITH-SOURCE-IR-ID
+
+learner_sequence:
+  - orientation
+  - prediction
+  - manipulation
+  - observation
+  - explanation
+  - transfer
+
+inputs: []
+presets: []
+
+model:
+  kind: formula
+  description: "UNRESOLVED: single authoritative domain model"
+  formula: null
+  implementation: "UNRESOLVED"
+  outputs: []
+  assumptions:
+    - "UNRESOLVED"
+
+views: []
+
+feedback:
+  mode: deterministic-rules
+  mechanism_fields:
+    - unresolved_output
+  templates:
+    - "UNRESOLVED: explanation generated from model state"
+
+prediction:
+  prompt: "UNRESOLVED: prediction prompt"
+  response_type: choice
+  options: []
+  stored_locally: true
+  reveal_condition: submit
+
+accessibility:
+  keyboard: "UNRESOLVED"
+  touch: "Primary targets are at least 44 by 44 CSS pixels."
+  screen_reader: "UNRESOLVED"
+  reduced_motion: "UNRESOLVED"
+  non_color_encoding: "UNRESOLVED"
+  live_region: "polite after explicit interactions only"
+
+fallback:
+  kind: static-example
+  summary: "UNRESOLVED"
+  example: {}
+  source_ids:
+    - REPLACE-WITH-SOURCE-IR-ID
+
+tests: []
+load_strategy: visible
+
+telemetry:
+  enabled: false
+  reason: "Learning state remains local by default."
+
+runtime_dependencies: []

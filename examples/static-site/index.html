@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Preference Models — Static Validation Fixture</title>
+  </head>
+  <body>
+    <a href="#main">Skip to content</a>
+    <main id="main">
+      <h1>Preference Models</h1>
+      <p>
+        This local fixture verifies the deterministic structure and offline
+        checks in <code>validate_site.py</code>.
+      </p>
+      <nav aria-label="On this page">
+        <a href="#lab">Static lab example</a>
+      </nav>
+      <section id="lab" aria-labelledby="lab-title">
+        <h2 id="lab-title">Static lab example</h2>
+        <form>
+          <label for="winner-reward">Winner reward</label>
+          <input id="winner-reward" name="winner-reward" type="number" value="2">
+          <button type="reset">Reset</button>
+        </form>
+        <p>The verified default probability is approximately 0.880797.</p>
+      </section>
+    </main>
+  </body>
+</html>

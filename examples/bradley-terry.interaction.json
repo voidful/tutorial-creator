@@ -1,0 +1,346 @@
+{
+  "schema_version": "0.1.0",
+  "id": "bradley-terry-explorer",
+  "chapter_id": "ch01",
+  "type": "parameter-explorer",
+  "title": "Bradley-Terry Preference Explorer",
+  "learning_goal": "Calculate pairwise preference probability and explain why only the scaled reward difference matters.",
+  "concept_ids": [
+    "concept-scalar-reward",
+    "concept-pairwise-preference",
+    "concept-sigmoid",
+    "concept-common-shift-invariance"
+  ],
+  "objective_ids": [
+    "obj-bt-calculate",
+    "obj-bt-invariance",
+    "obj-bt-swap"
+  ],
+  "source_ids": [
+    "synthetic/ch01/p3/equation-001",
+    "synthetic/ch01/p3/paragraph-002"
+  ],
+  "learner_sequence": [
+    "orientation",
+    "prediction",
+    "manipulation",
+    "observation",
+    "explanation",
+    "transfer"
+  ],
+  "inputs": [
+    {
+      "id": "reward_winner",
+      "label": "Winner reward",
+      "description": "Scalar reward assigned to the preferred response.",
+      "type": "number",
+      "default": 2,
+      "minimum": -8,
+      "maximum": 8,
+      "step": 0.1,
+      "unit": null,
+      "required": true,
+      "control": "slider-number"
+    },
+    {
+      "id": "reward_loser",
+      "label": "Loser reward",
+      "description": "Scalar reward assigned to the rejected response.",
+      "type": "number",
+      "default": 0,
+      "minimum": -8,
+      "maximum": 8,
+      "step": 0.1,
+      "unit": null,
+      "required": true,
+      "control": "slider-number"
+    },
+    {
+      "id": "temperature",
+      "label": "Temperature",
+      "description": "Positive scale applied to the reward difference before the sigmoid.",
+      "type": "number",
+      "default": 1,
+      "minimum": 0.25,
+      "maximum": 4,
+      "step": 0.05,
+      "unit": null,
+      "required": true,
+      "control": "slider-number"
+    }
+  ],
+  "presets": [
+    {
+      "id": "equal",
+      "label": "Equal rewards",
+      "values": {
+        "reward_winner": 0,
+        "reward_loser": 0,
+        "temperature": 1
+      },
+      "learning_reason": "Shows the 0.5 neutral probability."
+    },
+    {
+      "id": "small-gap",
+      "label": "Small gap",
+      "values": {
+        "reward_winner": 0.5,
+        "reward_loser": 0,
+        "temperature": 1
+      },
+      "learning_reason": "Shows the sensitive central region of the sigmoid."
+    },
+    {
+      "id": "gap-two",
+      "label": "Difference of 2",
+      "values": {
+        "reward_winner": 2,
+        "reward_loser": 0,
+        "temperature": 1
+      },
+      "learning_reason": "Provides the reproducible 0.8807970779 numeric oracle."
+    },
+    {
+      "id": "shifted-gap-two",
+      "label": "Same gap, shifted by 4",
+      "values": {
+        "reward_winner": 6,
+        "reward_loser": 4,
+        "temperature": 1
+      },
+      "learning_reason": "Demonstrates common-shift invariance inside the declared control range."
+    },
+    {
+      "id": "swapped",
+      "label": "Swapped",
+      "values": {
+        "reward_winner": 0,
+        "reward_loser": 2,
+        "temperature": 1
+      },
+      "learning_reason": "Demonstrates complement behavior."
+    },
+    {
+      "id": "saturated-positive",
+      "label": "Large positive gap",
+      "values": {
+        "reward_winner": 8,
+        "reward_loser": -8,
+        "temperature": 0.25
+      },
+      "learning_reason": "Shows positive saturation and stable finite output."
+    },
+    {
+      "id": "saturated-negative",
+      "label": "Large negative gap",
+      "values": {
+        "reward_winner": -8,
+        "reward_loser": 8,
+        "temperature": 0.25
+      },
+      "learning_reason": "Shows negative saturation and stable finite output."
+    }
+  ],
+  "model": {
+    "kind": "formula",
+    "description": "A numerically stable sigmoid maps the temperature-scaled reward difference to preference probability.",
+    "formula": "p = sigmoid((reward_winner - reward_loser) / temperature)",
+    "implementation": "web/src/widgets/bradley-terry/model.ts#evaluateBradleyTerry",
+    "outputs": [
+      {
+        "id": "delta",
+        "label": "Reward difference",
+        "type": "number",
+        "unit": null
+      },
+      {
+        "id": "scaled_delta",
+        "label": "Scaled difference",
+        "type": "number",
+        "unit": null
+      },
+      {
+        "id": "probability",
+        "label": "Preference probability",
+        "type": "number",
+        "unit": null
+      },
+      {
+        "id": "swapped_probability",
+        "label": "Swapped probability",
+        "type": "number",
+        "unit": null
+      }
+    ],
+    "assumptions": [
+      "Rewards are scalar values on a shared scale within this comparison.",
+      "Temperature is strictly positive.",
+      "The explorer illustrates the Bradley-Terry mapping and does not claim that learned rewards are globally calibrated."
+    ]
+  },
+  "views": [
+    {
+      "id": "substituted-equation",
+      "type": "equation",
+      "title": "Substituted equation",
+      "output_ids": [
+        "delta",
+        "scaled_delta",
+        "probability"
+      ],
+      "takeaway_template": "Only the scaled difference enters the sigmoid.",
+      "data_table_required": false
+    },
+    {
+      "id": "sigmoid-curve",
+      "type": "chart",
+      "title": "Sigmoid curve",
+      "output_ids": [
+        "scaled_delta",
+        "probability"
+      ],
+      "takeaway_template": "The curve is most sensitive near zero and saturates for large magnitude differences.",
+      "data_table_required": true
+    },
+    {
+      "id": "swap-comparison",
+      "type": "comparison",
+      "title": "Original and swapped",
+      "output_ids": [
+        "probability",
+        "swapped_probability"
+      ],
+      "takeaway_template": "The two probabilities sum to one within numerical tolerance.",
+      "data_table_required": true
+    }
+  ],
+  "feedback": {
+    "mode": "deterministic-rules",
+    "mechanism_fields": [
+      "reward_winner",
+      "reward_loser",
+      "temperature",
+      "delta",
+      "probability"
+    ],
+    "templates": [
+      "The probability changed because the reward difference changed from {previous_delta} to {delta}.",
+      "The probability stayed the same because the common offset preserved the reward difference."
+    ]
+  },
+  "prediction": {
+    "prompt": "If 100 is added to both rewards, what happens to preference probability?",
+    "response_type": "choice",
+    "options": [
+      "increase",
+      "decrease",
+      "unchanged"
+    ],
+    "stored_locally": true,
+    "reveal_condition": "submit"
+  },
+  "accessibility": {
+    "keyboard": "Each slider has a labeled numeric input. Presets, reset, and comparison actions are standard buttons in learning order.",
+    "touch": "Primary controls use targets of at least 44 by 44 CSS pixels.",
+    "screen_reader": "The current delta and probability are summarized in text. The chart has a data table. Explicit changes use a polite live region.",
+    "reduced_motion": "Curve transitions are disabled and the current point moves without interpolation.",
+    "non_color_encoding": "Winner and loser use text labels, line styles, and markers in addition to color.",
+    "live_region": "polite after explicit control changes"
+  },
+  "fallback": {
+    "kind": "static-example",
+    "summary": "For rewards 2 and 0, the difference is 2 and the probability is approximately 0.880797. Rewards 102 and 100 produce the same result because the common offset cancels.",
+    "example": {
+      "reward_winner": 2,
+      "reward_loser": 0,
+      "temperature": 1,
+      "delta": 2,
+      "scaled_delta": 2,
+      "probability": 0.8807970779778823,
+      "shifted_pair": [
+        102,
+        100
+      ],
+      "shifted_probability": 0.8807970779778823,
+      "swapped_probability": 0.11920292202211755
+    },
+    "source_ids": [
+      "synthetic/ch01/p3/equation-001",
+      "synthetic/ch01/p3/paragraph-002"
+    ]
+  },
+  "tests": [
+    {
+      "name": "equal rewards",
+      "kind": "example",
+      "input": {
+        "reward_winner": 0,
+        "reward_loser": 0,
+        "temperature": 1
+      },
+      "expected": {
+        "probability": 0.5
+      },
+      "tolerance": 1e-12
+    },
+    {
+      "name": "difference of two",
+      "kind": "example",
+      "input": {
+        "reward_winner": 2,
+        "reward_loser": 0,
+        "temperature": 1
+      },
+      "expected": {
+        "probability": 0.8807970779778823
+      },
+      "tolerance": 1e-12
+    },
+    {
+      "name": "common shift invariance",
+      "kind": "property",
+      "property": "f(a+c,b+c,t)=f(a,b,t)"
+    },
+    {
+      "name": "swap complement",
+      "kind": "property",
+      "property": "f(a,b,t)+f(b,a,t)=1"
+    },
+    {
+      "name": "monotonicity",
+      "kind": "property",
+      "property": "For fixed b and t>0, f(a,b,t) is nondecreasing in a."
+    },
+    {
+      "name": "finite extremes",
+      "kind": "boundary",
+      "input": {
+        "reward_winner": 8,
+        "reward_loser": -8,
+        "temperature": 0.25
+      },
+      "expected": {
+        "probability_is_finite": true,
+        "probability_in_unit_interval": true
+      }
+    },
+    {
+      "name": "positive temperature",
+      "kind": "invalid-input",
+      "input": {
+        "reward_winner": 1,
+        "reward_loser": 0,
+        "temperature": 0
+      },
+      "expected": {
+        "error": "temperature must be greater than zero"
+      }
+    }
+  ],
+  "load_strategy": "visible",
+  "telemetry": {
+    "enabled": false,
+    "reason": "The default tutorial stores learning state locally and sends no analytics."
+  },
+  "runtime_dependencies": []
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tutorial Creator"
+  short_description: "Turn PDF books into grounded interactive tutorials"
+  default_prompt: "Use $tutorial-creator to turn this PDF book into a source-grounded interactive tutorial website."

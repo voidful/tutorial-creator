@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1.0",
+  "source_id": "synthetic-book",
+  "title": "Preference Models Synthetic Fixture",
+  "author": "Tutorial Creator contributors",
+  "source_version": "synthetic-book-v1",
+  "copyright_holder": "Tutorial Creator contributors",
+  "license": {
+    "identifier": "MIT",
+    "url": "https://opensource.org/license/mit",
+    "custom_terms_path": null
+  },
+  "permissions": {
+    "private_use": true,
+    "redistribution": true,
+    "derivative_work": true,
+    "translation": true,
+    "commercial": true
+  },
+  "attribution_text": "Preference Models Synthetic Fixture, Tutorial Creator contributors, MIT.",
+  "asset_exceptions": [],
+  "reviewer": "fixture-author",
+  "review_date": "2026-07-20",
+  "status": "cleared",
+  "notes": [
+    "This example is metadata for a future original synthetic fixture, not rights evidence for another source."
+  ]
+}

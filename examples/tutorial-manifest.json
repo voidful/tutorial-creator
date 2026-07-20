@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "book": {
+    "id": "synthetic-book",
+    "title": "Preference Models Synthetic Fixture",
+    "language": "en",
+    "authors": [
+      "Tutorial Creator contributors"
+    ],
+    "publication_date": "2026-07-20",
+    "source": {
+      "type": "pdf",
+      "path": "fixtures/synthetic-book/book.pdf",
+      "page_count": 6,
+      "printed_page_offset": 1,
+      "license": "MIT",
+      "visibility": "public"
+    }
+  },
+  "audience": {
+    "level": "introductory technical",
+    "description": "Learners familiar with basic probability and functions.",
+    "prerequisites": [
+      "basic-probability"
+    ]
+  },
+  "site": {
+    "title": "Preference Models, Interactive Edition",
+    "locale": "en-US",
+    "deployment": "static",
+    "offline": true,
+    "search": true,
+    "progress_storage": "local"
+  },
+  "chapters": [
+    {
+      "id": "ch01",
+      "title": "Preference Models",
+      "source_pages": [
+        2,
+        5
+      ],
+      "estimated_minutes": 35,
+      "objectives": [
+        "Calculate pairwise preference probability.",
+        "Explain common-shift invariance.",
+        "Verify swap-complement behavior."
+      ],
+      "prerequisites": [
+        "basic-probability"
+      ],
+      "concepts": [
+        {
+          "id": "ch01-bradley-terry",
+          "title": "Bradley-Terry probability",
+          "kind": "quantitative",
+          "source_refs": [
+            "synthetic-book:p3-p4",
+            "synthetic-book:eq-1"
+          ],
+          "epistemic_status": "source",
+          "misconceptions": [
+            "Absolute reward magnitude controls certainty."
+          ],
+          "interaction": {
+            "type": "calculator",
+            "learning_goal": "The learner can predict and explain how reward difference changes pairwise probability.",
+            "predict_prompt": "Does adding the same constant to both rewards change probability?",
+            "assumptions": [
+              "Temperature is positive."
+            ],
+            "controls": [
+              {
+                "id": "reward-winner",
+                "label": "Winner reward",
+                "unit": "reward",
+                "type": "range-number",
+                "min": -8,
+                "max": 8,
+                "step": 0.1,
+                "default": 2
+              },
+              {
+                "id": "reward-loser",
+                "label": "Loser reward",
+                "unit": "reward",
+                "type": "range-number",
+                "min": -8,
+                "max": 8,
+                "step": 0.1,
+                "default": 0
+              }
+            ],
+            "observables": [
+              {
+                "id": "probability",
+                "label": "Preference probability",
+                "unit": "probability"
+              }
+            ],
+            "presets": [
+              {
+                "id": "gap-two",
+                "label": "Difference of 2",
+                "state": {
+                  "reward-winner": 2,
+                  "reward-loser": 0
+                }
+              }
+            ],
+            "test_cases": [
+              {
+                "name": "difference of two",
+                "inputs": {
+                  "reward-winner": 2,
+                  "reward-loser": 0
+                },
+                "expected": {
+                  "probability": 0.8807970779778823
+                },
+                "tolerance": 1e-12
+              }
+            ]
+          }
+        }
+      ],
+      "self_checks": [
+        {
+          "id": "ch01-check-equal",
+          "type": "single-choice",
+          "prompt": "What probability results when the two rewards are equal?",
+          "options": {
+            "a": "0",
+            "b": "0.5",
+            "c": "1"
+          },
+          "answer": "b",
+          "explanation": "Equal rewards give a zero logit difference, and sigmoid(0) is 0.5.",
+          "source_refs": [
+            "synthetic-book:eq-1"
+          ],
+          "remediation": "#ch01-bradley-terry"
+        },
+        {
+          "id": "ch01-check-shift",
+          "type": "short-answer",
+          "prompt": "Why does a common reward offset leave probability unchanged?",
+          "grading_rule": "The answer states that the offset cancels in the difference.",
+          "explanation": "Only winner reward minus loser reward enters the sigmoid.",
+          "source_refs": [
+            "synthetic-book:p3-p4"
+          ],
+          "remediation": "#ch01-bradley-terry"
+        }
+      ]
+    }
+  ],
+  "grounded_tutor": {
+    "enabled": false,
+    "citation_required": true,
+    "retrieval_scope": [
+      "current-section",
+      "current-chapter",
+      "book"
+    ]
+  }
+}

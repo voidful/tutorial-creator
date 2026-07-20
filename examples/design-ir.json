@@ -1,0 +1,124 @@
+{
+  "schema_version": "0.1.0",
+  "id": "research-editorial-instrument",
+  "tokens": {
+    "--surface-page": "#f4f1e8",
+    "--surface-reading": "#fffdf8",
+    "--surface-instrument": "#f7f8f7",
+    "--surface-emphasis": "#e8efe9",
+    "--text-primary": "#18201c",
+    "--text-secondary": "#526058",
+    "--text-inverse": "#f9fbfa",
+    "--accent-active": "#176b55",
+    "--accent-muted": "#b9d6ca",
+    "--border-subtle": "#cbd3cd",
+    "--border-strong": "#64736a",
+    "--status-success": "#286b45",
+    "--status-warning": "#8a5a00",
+    "--status-danger": "#a12b2b",
+    "--focus-ring": "#005fcc"
+  },
+  "typography": {
+    "font_stack_body": "ui-serif, Georgia, 'Noto Serif TC', serif",
+    "font_stack_mono": "ui-monospace, SFMono-Regular, Consolas, monospace",
+    "reading_line_length": "68ch",
+    "scale": [
+      0.875,
+      1,
+      1.25,
+      1.563,
+      1.953,
+      2.441
+    ]
+  },
+  "spacing": {
+    "base_px": 8,
+    "scale": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      12
+    ]
+  },
+  "modes": {
+    "orientation": {
+      "purpose": "Introduce the learning promise with one mathematical or visual anchor.",
+      "layout_family": "sparse-editorial",
+      "constraints": [
+        "Use one restrained accent hue.",
+        "Show audience, prerequisites, and the recommended first chapter.",
+        "Avoid commercial hero and CTA clutter."
+      ]
+    },
+    "reading": {
+      "purpose": "Support continuous source-grounded long-form reading.",
+      "layout_family": "research-editorial",
+      "constraints": [
+        "Keep main prose near 68 characters per line.",
+        "Use wide breakouts for equations, figures, tables, and labs.",
+        "Render core content as semantic static HTML."
+      ]
+    },
+    "instrument": {
+      "purpose": "Make model inputs, outputs, states, and errors precise.",
+      "layout_family": "scientific-instrument",
+      "constraints": [
+        "Show no more than three primary controls initially.",
+        "Expose units, ranges, defaults, reset, and invalid states.",
+        "Provide textual and tabular alternatives for charts."
+      ]
+    }
+  },
+  "page_roles": {
+    "home": "sparse-editorial",
+    "chapter-opener": "sparse-editorial",
+    "chapter-reading": "research-editorial",
+    "chapter-lab": "scientific-instrument",
+    "glossary": "reference-index",
+    "source-review": "evidence-ledger"
+  },
+  "density_budgets": {
+    "orientation_primary_anchors": 1,
+    "reading_competing_asides": 1,
+    "instrument_primary_controls": 3
+  },
+  "component_states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "active",
+    "disabled",
+    "error",
+    "loading",
+    "committed",
+    "correct",
+    "incorrect",
+    "remediation"
+  ],
+  "motion": {
+    "default_ms": 160,
+    "reduced_motion": "Remove interpolation and expose the final state immediately."
+  },
+  "accessibility": {
+    "target": "WCAG 2.2 AA",
+    "touch_target_px": 44,
+    "zoom_percent": 200,
+    "focus": "Use a visible high-contrast focus ring that is not removed on keyboard interaction.",
+    "non_color": "Pair color with text labels, markers, patterns, or line styles.",
+    "chart_alternative": "Every chart has a text summary and a data table."
+  },
+  "prohibited_patterns": [
+    "PDF iframe with a generic chatbot",
+    "glassmorphism",
+    "decorative gradients",
+    "thick shadows",
+    "excessive rounded cards",
+    "dashboard density on reading pages",
+    "motion without explanatory value",
+    "color-only state encoding"
+  ]
+}

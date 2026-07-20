@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tutorial-creator.local/schemas/0.1.0/book-manifest.schema.json",
+  "title": "Tutorial Creator Book Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "sources",
+    "audience",
+    "scope",
+    "build"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "source_language", "ui_locale", "visibility"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "source_language": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "ui_locale": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "visibility": {
+          "enum": ["public", "private", "local-only"]
+        },
+        "output_mode": {
+          "enum": ["faithful", "tutorialized", "translated", "mixed"]
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "type",
+          "path",
+          "version",
+          "sha256",
+          "rights_manifest"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "type": {
+            "enum": [
+              "pdf",
+              "epub",
+              "markdown",
+              "latex",
+              "html",
+              "notebook",
+              "repository",
+              "corpus"
+            ]
+          },
+          "path": {
+            "$ref": "#/$defs/nonempty"
+          },
+          "version": {
+            "$ref": "#/$defs/nonempty"
+          },
+          "sha256": {
+            "anyOf": [
+              {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              {
+                "const": "UNRESOLVED"
+              }
+            ]
+          },
+          "rights_manifest": {
+            "$ref": "#/$defs/nonempty"
+          },
+          "priority": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "prerequisites"],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "level": {
+          "type": "string"
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "accessibility_needs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "chapters"],
+      "properties": {
+        "mode": {
+          "enum": ["vertical-slice", "selected-chapters", "complete-source"]
+        },
+        "chapters": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "translation_target": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "build": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["deployment", "offline", "private_use", "search"],
+      "properties": {
+        "deployment": {
+          "enum": ["static", "server", "hybrid"]
+        },
+        "offline": {
+          "type": "boolean"
+        },
+        "private_use": {
+          "type": "boolean"
+        },
+        "commercial": {
+          "type": "boolean"
+        },
+        "search": {
+          "type": "boolean"
+        },
+        "progress_storage": {
+          "enum": ["none", "local", "account"]
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonempty"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,28 @@
+schema_version: "0.1.0"
+source_id: unresolved-source
+title: "UNRESOLVED: source title"
+author: "UNRESOLVED"
+source_version: "UNRESOLVED"
+copyright_holder: "UNRESOLVED"
+
+license:
+  identifier: "UNRESOLVED"
+  url: null
+  custom_terms_path: null
+
+permissions:
+  private_use: false
+  redistribution: false
+  derivative_work: false
+  translation: false
+  commercial: false
+
+attribution_text: ""
+asset_exceptions: []
+reviewer: null
+review_date: null
+status: unknown
+
+notes:
+  - "Unknown rights are not permission."
+  - "Set permissions only from documented evidence."

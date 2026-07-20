@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tutorial-creator.local/schemas/0.1.0/rights-manifest.schema.json",
+  "title": "Tutorial Creator Rights Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "title",
+    "author",
+    "source_version",
+    "copyright_holder",
+    "license",
+    "permissions",
+    "attribution_text",
+    "asset_exceptions",
+    "reviewer",
+    "review_date",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "source_id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "author": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "source_version": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "copyright_holder": {
+      "$ref": "#/$defs/nonempty"
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["identifier", "url"],
+      "properties": {
+        "identifier": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "url": {
+          "type": ["string", "null"]
+        },
+        "custom_terms_path": {
+          "type": ["string", "null"]
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "private_use",
+        "redistribution",
+        "derivative_work",
+        "translation",
+        "commercial"
+      ],
+      "properties": {
+        "private_use": {
+          "type": "boolean"
+        },
+        "redistribution": {
+          "type": "boolean"
+        },
+        "derivative_work": {
+          "type": "boolean"
+        },
+        "translation": {
+          "type": "boolean"
+        },
+        "commercial": {
+          "type": "boolean"
+        }
+      }
+    },
+    "attribution_text": {
+      "type": "string"
+    },
+    "asset_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_id", "status", "notes"],
+        "properties": {
+          "asset_id": {
+            "$ref": "#/$defs/id"
+          },
+          "status": {
+            "enum": ["cleared", "unresolved", "blocked", "replace"]
+          },
+          "notes": {
+            "$ref": "#/$defs/nonempty"
+          }
+        }
+      }
+    },
+    "reviewer": {
+      "type": ["string", "null"]
+    },
+    "review_date": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "status": {
+      "enum": ["unknown", "private-only", "cleared", "blocked"]
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/nonempty"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[-/][a-z0-9]+)*$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

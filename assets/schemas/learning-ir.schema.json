@@ -1,0 +1,493 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tutorial-creator.local/schemas/0.1.0/learning-ir.schema.json",
+  "title": "Tutorial Creator Learning IR",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "book_id",
+    "audience",
+    "chapters",
+    "human_review_items"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "book_id": {
+      "$ref": "#/$defs/id"
+    },
+    "audience": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "prerequisites"],
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        }
+      }
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/chapter"
+      }
+    },
+    "human_review_items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$"
+    },
+    "nonempty": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "epistemic": {
+      "enum": ["source", "derived", "illustrative", "external"]
+    },
+    "chapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "thesis",
+        "estimated_minutes",
+        "prerequisites",
+        "objectives",
+        "concepts",
+        "dependency_edges",
+        "claims",
+        "worked_examples",
+        "misconceptions",
+        "retrieval_items",
+        "transfer_tasks",
+        "interaction_candidates",
+        "summary",
+        "glossary"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "thesis": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "estimated_minutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "objectives": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 7,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "evidence"],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "text": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "evidence": {
+                "$ref": "#/$defs/nonempty"
+              }
+            }
+          }
+        },
+        "concepts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "kind",
+              "source_ids",
+              "misconceptions"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "kind": {
+                "enum": [
+                  "quantitative",
+                  "process",
+                  "structure",
+                  "algorithm",
+                  "trade-off",
+                  "proof",
+                  "classification",
+                  "evidence"
+                ]
+              },
+              "source_ids": {
+                "$ref": "#/$defs/source_ids"
+              },
+              "misconceptions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/nonempty"
+                }
+              }
+            }
+          }
+        },
+        "dependency_edges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from", "to", "relation"],
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/id"
+              },
+              "to": {
+                "$ref": "#/$defs/id"
+              },
+              "relation": {
+                "enum": ["prerequisite", "supports", "contrasts", "applies"]
+              }
+            }
+          }
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "text", "epistemic_status", "source_ids"],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "text": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "epistemic_status": {
+                "$ref": "#/$defs/epistemic"
+              },
+              "source_ids": {
+                "$ref": "#/$defs/source_ids"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/nonempty"
+                }
+              }
+            }
+          }
+        },
+        "worked_examples": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "steps",
+              "epistemic_status",
+              "source_ids"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "title": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/nonempty"
+                }
+              },
+              "epistemic_status": {
+                "$ref": "#/$defs/epistemic"
+              },
+              "source_ids": {
+                "$ref": "#/$defs/source_ids"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/nonempty"
+                }
+              }
+            }
+          }
+        },
+        "misconceptions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "statement", "explanation", "source_ids"],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "statement": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "explanation": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "source_ids": {
+                "$ref": "#/$defs/source_ids"
+              }
+            }
+          }
+        },
+        "retrieval_items": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "kind",
+              "prompt",
+              "answer",
+              "explanation",
+              "objective_ids",
+              "source_ids",
+              "remediation"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "kind": {
+                "enum": ["recall", "explanation", "transfer"]
+              },
+              "prompt": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "answer": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "explanation": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "objective_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "source_ids": {
+                "$ref": "#/$defs/source_ids"
+              },
+              "remediation": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        "transfer_tasks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "prompt", "objective_ids"],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "prompt": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "objective_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            }
+          }
+        },
+        "interaction_candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "concept_ids",
+              "learning_question",
+              "scores",
+              "total",
+              "decision"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "concept_ids": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/id"
+                }
+              },
+              "learning_question": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "scores": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "concept_centrality",
+                  "causal_manipulability",
+                  "misconception_risk",
+                  "feedback_immediacy",
+                  "implementation_risk"
+                ],
+                "properties": {
+                  "concept_centrality": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "causal_manipulability": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  },
+                  "misconception_risk": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "feedback_immediacy": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2
+                  },
+                  "implementation_risk": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 3
+                  }
+                }
+              },
+              "total": {
+                "type": "integer",
+                "minimum": -3,
+                "maximum": 10
+              },
+              "decision": {
+                "enum": ["core-lab", "scoped-lab", "micro", "static"]
+              }
+            }
+          }
+        },
+        "summary": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/nonempty"
+          }
+        },
+        "glossary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["term", "definition", "source_ids"],
+            "properties": {
+              "term": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "definition": {
+                "$ref": "#/$defs/nonempty"
+              },
+              "source_ids": {
+                "$ref": "#/$defs/source_ids"
+              }
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "category", "status", "description"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "category": {
+          "enum": [
+            "source",
+            "equation",
+            "translation",
+            "rights",
+            "model",
+            "accessibility"
+          ]
+        },
+        "status": {
+          "enum": ["open", "resolved", "blocked"]
+        },
+        "description": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    }
+  }
+}

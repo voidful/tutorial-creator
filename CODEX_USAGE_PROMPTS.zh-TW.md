@@ -3,6 +3,28 @@
 以下 prompt 假設已安裝或附上本 skill。把 `<...>` 替換成實際資料；不要在
 沒有授權證據時把輸出指定成公開發布。
 
+## 0. Study / Audit / Redesign
+
+```text
+使用 $tutorial-creator study <URL、screenshot 或 repository>，只產出 Tutorial
+DNA diagnosis，不改檔。辨識 learning promise、macrostructure、七軸 structural
+fingerprint、evidence placement、interaction grammar、assessment rhythm、visual
+roles、blind spots，以及哪些 reference-specific details 不可照搬。
+```
+
+```text
+使用 $tutorial-creator audit <target>，先 report 不改檔。每個 finding 提供 gate、
+精確 evidence、severity、learner/trust impact 與一項具體修正；結尾列出 critical、
+major、minor 與 untested 數量。
+```
+
+```text
+使用 $tutorial-creator redesign <target>。保留 Source IR、stable source IDs、
+factual claim intent、routes 與 working model logic；先診斷舊結構，再選符合
+assessed cognitive task 的 learning macrostructure，更新 Learning/Interaction/
+Design IR 後才改 UI。不要刪除 production files，除非我明確批准刪除清單。
+```
+
 ## 1. 只有 PDF：private vertical slice
 
 ```text

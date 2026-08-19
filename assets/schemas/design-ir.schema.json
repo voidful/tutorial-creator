@@ -1,12 +1,14 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://tutorial-creator.local/schemas/0.1.0/design-ir.schema.json",
+  "$id": "https://tutorial-creator.local/schemas/0.2.0/design-ir.schema.json",
   "title": "Tutorial Creator Design IR",
   "type": "object",
   "additionalProperties": false,
   "required": [
     "schema_version",
     "id",
+    "learning_structure",
+    "structural_fingerprint",
     "tokens",
     "typography",
     "spacing",
@@ -20,10 +22,106 @@
   ],
   "properties": {
     "schema_version": {
-      "const": "0.1.0"
+      "const": "0.2.0"
     },
     "id": {
       "$ref": "#/$defs/id"
+    },
+    "learning_structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary", "rationale"],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/learning_structure_name"
+        },
+        "secondary": {
+          "anyOf": [
+            {"$ref": "#/$defs/learning_structure_name"},
+            {"type": "null"}
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonempty"
+        }
+      }
+    },
+    "structural_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "learner_posture",
+        "concept_flow",
+        "evidence_placement",
+        "interaction_placement",
+        "assessment_rhythm",
+        "navigation_model",
+        "visual_composition"
+      ],
+      "properties": {
+        "learner_posture": {
+          "enum": ["read", "predict", "manipulate", "diagnose", "compare", "construct", "navigate"]
+        },
+        "concept_flow": {
+          "enum": ["linear-ladder", "branching-decision", "spatial-map", "cyclic-process", "evidence-inquiry", "indexed-reference"]
+        },
+        "evidence_placement": {
+          "enum": ["inline-claims", "marginal-ledger", "synchronized-pane", "case-dossier", "section-notes"]
+        },
+        "interaction_placement": {
+          "enum": ["first-uncertainty", "persistent-workbench", "checkpoint-lab", "comparison-rail", "none"]
+        },
+        "assessment_rhythm": {
+          "enum": ["frequent-retrieval", "concept-checkpoints", "cumulative-case", "diagnosis-loop", "self-explanation-journal"]
+        },
+        "navigation_model": {
+          "enum": ["chapter-sequence", "concept-graph", "task-path", "map", "index", "scenario-branches"]
+        },
+        "visual_composition": {
+          "enum": ["continuous-reading", "split-evidence", "wide-instrument", "spatial-canvas", "tabular-reference", "alternating-case-proof"]
+        }
+      }
+    },
+    "chapter_structures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chapter_id", "primary", "rationale"],
+        "properties": {
+          "chapter_id": {
+            "$ref": "#/$defs/id"
+          },
+          "primary": {
+            "$ref": "#/$defs/learning_structure_name"
+          },
+          "rationale": {
+            "$ref": "#/$defs/nonempty"
+          }
+        }
+      }
+    },
+    "reference_dna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "mode", "carried_principles", "rejected_details"],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/nonempty"
+        },
+        "mode": {
+          "enum": ["url", "screenshot", "repository"]
+        },
+        "carried_principles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/nonempty"}
+        },
+        "rejected_details": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/nonempty"}
+        }
+      }
     },
     "tokens": {
       "type": "object",
@@ -214,6 +312,18 @@
     "nonempty": {
       "type": "string",
       "minLength": 1
+    },
+    "learning_structure_name": {
+      "enum": [
+        "concept-ladder",
+        "proof-studio",
+        "systems-map",
+        "workflow-debugger",
+        "comparative-studio",
+        "data-investigation",
+        "field-guide",
+        "case-dossier"
+      ]
     },
     "mode": {
       "type": "object",

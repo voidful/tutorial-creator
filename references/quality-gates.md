@@ -42,12 +42,16 @@ Default threshold:
 Pass criteria:
 
 - Each chapter has measurable objectives.
+- Each chapter selects a learning macrostructure that matches its assessed
+  cognitive task, and the rendered structure matches the declaration.
 - Prerequisites are explicit or intentionally empty.
 - The chapter has a coherent motivation, explanation, example, and summary.
 - Interactions answer concrete learning questions.
 - Likely misconceptions are addressed.
 - Self-checks provide explanations and remediation.
 - The reading path remains coherent without using the tutor.
+- Distinct source genres are not flattened into a universal card-slider-quiz
+  chapter template.
 
 Recommended thresholds:
 
@@ -93,9 +97,9 @@ Pass criteria:
 
 Representative widths:
 
-- 390 pixels.
+- 320, 375, and 414 pixels.
 - 768 pixels.
-- 1440 pixels.
+- 1280 and 1440 pixels.
 
 ## Gate F. Technical integrity
 
@@ -181,3 +185,7 @@ Use `pass`, `partial`, `fail`, or `not-applicable`.
 Do not describe the project as complete when any released chapter has a `fail` in rights, extraction fidelity, interaction correctness, or technical integrity.
 
 A `partial` release is acceptable when its coverage and limitations are explicit. Use phrases such as "prototype for chapters 1-3" rather than "complete interactive edition."
+
+Also run [tutorial-slop-test.md](tutorial-slop-test.md). Its pre-emit critique
+does not replace these gates; it catches structural and product-quality failures
+that may still be schema-valid.

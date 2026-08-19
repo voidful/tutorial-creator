@@ -49,24 +49,21 @@ The home page should answer four questions quickly:
 
 Chapter cards should show the objective, approximate effort, prerequisites, and interaction type. They should not use vague labels such as "Explore" without context.
 
-## 4. Use a stable chapter template
+## 4. Keep a stable contract, vary the learning structure
 
-Recommended chapter order:
+Every substantive chapter must satisfy the product's outcome contract:
+motivation, measurable objectives, prerequisites, source-grounded explanation,
+checked example, misconception handling, retrieval, transfer, navigation, and
+source notes. These elements do not require one universal order.
 
-1. Motivation and the question answered by the chapter.
-2. Learning objectives and prerequisites.
-3. Concept map or high-level overview.
-4. Intuitive explanation.
-5. Formal model, equation, algorithm, or evidence.
-6. Worked example.
-7. Interactive lab placed immediately after the concept it clarifies.
-8. Self-check with immediate explanation.
-9. Common misconceptions.
-10. Summary and transfer task.
-11. Previous and next chapter links.
-12. Page-level source references and supplementary sources.
+Choose a macrostructure from `learning-structures.md` before composing the page.
+A Concept Ladder commonly moves from intuition to formal model and lab; a
+Workflow Debugger starts from an outcome and observable trace; a Field Guide is
+index-first; a Case Dossier may withhold consequences until after learner
+judgment.
 
-Avoid placing every lab at the end of a very long chapter. Place an interaction where the learner has enough context to make a prediction but has not yet seen every consequence.
+Place an interaction where the learner has enough context to predict but has not
+yet seen every consequence. Do not park every lab at the end of a long chapter.
 
 ## 5. Apply progressive disclosure
 

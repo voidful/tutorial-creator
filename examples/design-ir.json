@@ -1,6 +1,27 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "id": "research-editorial-instrument",
+  "learning_structure": {
+    "primary": "concept-ladder",
+    "secondary": "proof-studio",
+    "rationale": "The learner builds the Bradley-Terry relation cumulatively, then verifies its invariants algebraically and experimentally."
+  },
+  "structural_fingerprint": {
+    "learner_posture": "predict",
+    "concept_flow": "linear-ladder",
+    "evidence_placement": "inline-claims",
+    "interaction_placement": "first-uncertainty",
+    "assessment_rhythm": "concept-checkpoints",
+    "navigation_model": "concept-graph",
+    "visual_composition": "wide-instrument"
+  },
+  "chapter_structures": [
+    {
+      "chapter_id": "ch01",
+      "primary": "concept-ladder",
+      "rationale": "The chapter moves from reward difference to sigmoid behavior, then tests invariance and transfer."
+    }
+  ],
   "tokens": {
     "--surface-page": "#f4f1e8",
     "--surface-reading": "#fffdf8",

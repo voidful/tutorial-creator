@@ -61,25 +61,18 @@ The skill bundle itself provides schemas, templates, examples, references, and
 validators. It does not claim that the companion compiler exists in every target
 repository.
 
-## Default chapter contract
+## Chapter outcome contract
 
-A substantive chapter should contain:
+A substantive chapter needs a thesis, prerequisites, three to seven measurable
+objectives, source-faithful explanation, a checked worked example, misconception
+handling, retrieval, transfer, summary/glossary support, and source/license
+notes. A core lab appears only when the Interaction Value Score warrants it.
 
-1. thesis and why the chapter matters;
-2. prerequisites;
-3. three to seven measurable objectives;
-4. concept map or dependency overview;
-5. source-faithful reading;
-6. worked example;
-7. one core lab only when the Interaction Value Score warrants it;
-8. three retrieval checks;
-9. one misconception or failure mode;
-10. one transfer task;
-11. summary and glossary;
-12. source and license notes.
-
-Short appendices and reference chapters may use an explicitly documented
-reduced contract.
+These are outcomes, not a fixed visual order. Select a macrostructure from
+`learning-structures.md` and compose the elements around the learner's cognitive
+job. A proof studio, field guide, and case dossier should not share one rigid
+chapter template. Short appendices and reference entries may use an explicitly
+documented reduced contract.
 
 ## Default behavioral contract
 

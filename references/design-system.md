@@ -9,6 +9,11 @@ turning every section into a card or dashboard.
 Design IR is normative. Compile its semantic tokens into CSS custom properties
 and component policies.
 
+Select the learning macrostructure and structural fingerprint first. The three
+visual modes below describe how roles look; they do not force every source into
+the same chapter rhythm. A proof studio and a systems map may share typography,
+color, controls, and source markers while composing content differently.
+
 ## Orientation mode
 
 Use for the home page and chapter opener:
@@ -125,4 +130,6 @@ Inspect at 360, 768, 1280, 1440, and 1920 px. Verify:
 - keyboard focus is visible in every mode.
 
 Automated screenshots help compare states but do not replace source fidelity or
-accessibility review.
+accessibility review. Also verify 320, 375, and 414 px: long headings, equations,
+tables, clickable labels, and image-bearing grids must reflow without horizontal
+overflow or hover-only behavior.

@@ -17,7 +17,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
-SCHEMA_VERSION = "0.1.0"
+SCHEMA_VERSION = "0.2.0"
 SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 
 REQUIRED_FILES = (
@@ -31,6 +31,11 @@ REQUIRED_FILES = (
     "LICENSE",
     "agents/openai.yaml",
     "references/product-contract.md",
+    "references/learning-structures.md",
+    "references/study.md",
+    "references/audit.md",
+    "references/redesign.md",
+    "references/tutorial-slop-test.md",
     "references/source-ingestion.md",
     "references/tutorial-ir.md",
     "references/pedagogy-and-interactions.md",
@@ -339,12 +344,21 @@ class HealthChecker:
         errors: list[str] = []
         if frontmatter.get("name") != "tutorial-creator":
             errors.append("frontmatter name must be tutorial-creator")
+        version_pattern = re.compile(
+            rf"(?m)^metadata:\s*\n\s+version:\s*[\"']?{re.escape(SCHEMA_VERSION)}[\"']?\s*$"
+        )
+        if version_pattern.search(match.group(1)) is None:
+            errors.append(f"frontmatter metadata.version must be {SCHEMA_VERSION}")
         description = frontmatter.get("description", "")
         if len(description) < 120:
             errors.append("frontmatter description is too short to provide reliable triggers")
         for trigger in ("PDF", "interactive", "tutorial"):
             if trigger.lower() not in description.lower():
                 errors.append(f"frontmatter description must mention {trigger!r}")
+        body = text[match.end():]
+        for mode in ("build", "audit", "redesign", "study"):
+            if f"tutorial-creator {mode}" not in body:
+                errors.append(f"SKILL.md must route the {mode!r} mode")
         return errors
 
     def check_bundle_structure(self) -> list[str]:
@@ -763,6 +777,43 @@ class HealthChecker:
         ):
             if f"{permission}: false" not in rights_template:
                 errors.append(f"rights template must default {permission} to false")
+
+        design = self.examples["design-ir.json"]
+        valid_structures = {
+            "concept-ladder",
+            "proof-studio",
+            "systems-map",
+            "workflow-debugger",
+            "comparative-studio",
+            "data-investigation",
+            "field-guide",
+            "case-dossier",
+        }
+        primary = design.get("learning_structure", {}).get("primary")
+        if primary not in valid_structures:
+            errors.append(f"Design IR has unknown learning structure {primary!r}")
+        fingerprint = design.get("structural_fingerprint", {})
+        required_axes = {
+            "learner_posture",
+            "concept_flow",
+            "evidence_placement",
+            "interaction_placement",
+            "assessment_rhythm",
+            "navigation_model",
+            "visual_composition",
+        }
+        if set(fingerprint) != required_axes:
+            errors.append("Design IR structural fingerprint must define exactly seven axes")
+        chapter_ids = {item.get("id") for item in chapters}
+        for item in design.get("chapter_structures", []):
+            if item.get("chapter_id") not in chapter_ids:
+                errors.append(
+                    f"Design IR references unknown chapter {item.get('chapter_id')!r}"
+                )
+            if item.get("primary") not in valid_structures:
+                errors.append(
+                    f"chapter structure has unknown primary {item.get('primary')!r}"
+                )
 
         return errors
 

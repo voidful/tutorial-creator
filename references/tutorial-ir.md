@@ -91,6 +91,8 @@ Format: one JSON document in `ir/design.json`.
 
 It contains:
 
+- a selected learning macrostructure and optional chapter-specific structures;
+- a seven-axis structural fingerprint;
 - semantic color and surface tokens;
 - typography and spacing scales;
 - orientation, reading, and instrument modes;
@@ -103,6 +105,11 @@ It contains:
 
 Compile Design IR into CSS custom properties and component policy. Do not treat
 it as an inspiration mood board or scatter raw values through components.
+
+The learning structure is not a visual theme. Keep book-level tokens consistent
+while allowing a chapter to change structure when its assessed cognitive task
+changes. When a supplied reference informed the system, record only the
+transformed principles and rejected clone-specific details in `reference_dna`.
 
 ## 5. Boundary validation
 

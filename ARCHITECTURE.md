@@ -36,13 +36,15 @@ of being hidden inside one generation step.
 | Source IR | What does the source contain? | Extracted evidence plus review patches | `ir/source.jsonl` |
 | Learning IR | What should this audience learn, and in what order? | Source-bound pedagogical plan | `ir/learning.json` |
 | Interaction IR | Which executable activity exposes the mechanism? | Deterministic model and learning contract | `ir/interactions/<id>.json` |
-| Design IR | How do page roles render consistently? | Semantic tokens, layouts, states, constraints | `ir/design.json` |
+| Design IR | Which learning shape and visual system should render consistently? | Learning structure, structural fingerprint, semantic tokens, layouts, states, constraints | `ir/design.json` |
 
 Source IR is append-only evidence. Extraction corrections are patch records, not
 silent generative rewrites. Learning IR may paraphrase or add illustrative
 examples, but every factual claim records source IDs and epistemic status.
 Interaction IR owns the model, tests, fallback, and accessibility contract.
-Design IR compiles into semantic tokens and reusable layout rules.
+Design IR selects the learning macrostructure before it compiles into semantic
+tokens and reusable layout rules. Book-level tokens stay consistent; chapters
+may vary structurally when their cognitive tasks differ.
 
 Normative field-level definitions are in the JSON Schemas under
 `assets/schemas/`. Human-oriented rules are in

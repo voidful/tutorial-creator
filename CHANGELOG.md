@@ -2,6 +2,36 @@
 
 All notable changes to this skill bundle are documented here.
 
+## 0.2.0 - 2026-08-19
+
+### Added
+
+- Hallmark-inspired `build`, `study`, `audit`, and `redesign` mode router.
+- Eight learning macrostructures and a seven-axis structural fingerprint.
+- Tutorial-DNA study protocol that transfers principles without cloning pixels,
+  proprietary content, exercises, or brand signatures.
+- Read-only audit and non-destructive redesign contracts.
+- A 34-gate tutorial slop test plus a six-axis evidence-backed pre-emit critique.
+- Design IR fields for learning structure, chapter structure, fingerprints, and
+  optional reference-DNA provenance.
+- Deterministic health checks for mode routing and Design/Learning IR chapter
+  consistency.
+
+### Changed
+
+- Refactored `SKILL.md` into a concise mode router and shared disciplines with
+  progressive reference loading.
+- Expanded responsive verification to 320, 375, 414, 768, 1280, and 1440 CSS
+  pixels.
+- Kept visual tokens consistent across a book while allowing chapter-level
+  structural variation when the assessed cognitive task changes.
+
+### Reference boundary
+
+- Hallmark informed the verbs, structure-before-surface method, study boundary,
+  and anti-template validation. Its theme catalog, brand, website, and visual
+  assets are not copied into Tutorial Creator.
+
 ## 0.1.0 - 2026-07-20
 
 ### Added

@@ -1,4 +1,8 @@
-# Tutorial Creator v0.1.0 實作規劃
+# Tutorial Creator companion v0.1 實作規劃
+
+> Skill bundle 現為 v0.2.0；本文件保留 companion CLI / Astro 垂直切片的
+> v0.1 milestone。實作時 Design IR 採 v0.2.0，先選 learning macrostructure
+> 與 structural fingerprint，再編譯視覺系統。
 
 ## 1. 範圍界線
 
@@ -99,6 +103,10 @@ queue。
 
 驗收：所有 factual claims 都有現存 Source IR ID；例題的
 `p ≈ 0.8807970779` 經 oracle 驗證。
+
+在進入網站實作前，依 assessed objective 從 `learning-structures.md` 選擇
+macrostructure，並在 Design IR 記錄七軸 fingerprint。不得把不同認知任務都
+壓成 overview/cards/slider/quiz。
 
 ### Phase 6：Design IR 與 Astro 垂直切片
 

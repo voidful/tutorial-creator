@@ -4,10 +4,10 @@ Use this reference when planning the information architecture, chapter template,
 
 ## 1. Combine a book, laboratory, and assessment system
 
-A strong tutorial site has three required layers and one optional layer:
+A strong tutorial site combines these learning roles as the content warrants:
 
 1. **Book layer**: a coherent, source-grounded narrative that remains useful as ordinary reading.
-2. **Laboratory layer**: concept-specific calculators, simulations, diagrams, traces, or data explorers.
+2. **Laboratory layer**: concept-specific calculators, simulations, diagrams, traces, or data explorers when interaction adds learning value. Otherwise use a checked static example.
 3. **Assessment layer**: immediate self-checks, explanations, and targeted remediation.
 4. **Tutor layer**: an optional grounded conversational interface. It must not be the only way to learn or navigate.
 

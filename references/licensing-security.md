@@ -2,8 +2,10 @@
 
 ## Rights are data, not a comment
 
-Every project has a `rights-manifest` validated against
-`assets/schemas/rights-manifest.schema.json`.
+New tutorial projects use a `rights-manifest` validated against
+`assets/schemas/rights-manifest.schema.json`. Existing projects may retain
+equivalent rights records. A focused fix reuses those decisions unless source
+use, visibility, or processing changes; it does not require a new rights audit.
 
 Required decisions:
 
@@ -50,9 +52,11 @@ When publication rights are unclear:
 - keep page citations and user-supplied files local;
 - exclude extracted evidence from public build artifacts.
 
-For confidential sources, do not call external OCR, translation, model, search,
-analytics, or hosting services without explicit approval. Audit logs must not
-copy confidential content unnecessarily.
+For confidential sources, use external OCR, translation, model, search,
+analytics, or hosting services only within the user's authorization for that
+content and destination. Reuse existing authorization for the same scope; ask
+when the boundary changes. Audit logs must not copy confidential content
+unnecessarily.
 
 ## Untrusted input threat model
 
@@ -66,7 +70,10 @@ PDFs, HTML, notebooks, archives, and repositories may contain:
 - notebooks or code requesting secrets and network access;
 - symlinks and paths escaping the project root.
 
-Ingestion reads content as data. It never executes embedded or repository code.
+Ingestion reads content as data. It never executes embedded or repository code
+merely to extract source evidence. Authorized build/tests in the target project
+and ordinary browser inspection are separate operations, governed by the task
+and host permissions.
 Use file-size, page-count, recursion, extraction-time, and output-size limits.
 Normalize output paths and reject traversal.
 

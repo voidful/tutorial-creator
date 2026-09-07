@@ -2,6 +2,40 @@
 
 All notable changes to this skill bundle are documented here.
 
+## 0.3.0 - 2026-09-07
+
+### Changed
+
+- Shortened the skill's discovery description and moved the full build workflow
+  into an optional mode reference.
+- Distinguished focused edits, new tutorials, analysis-only requests, and
+  combined audit-and-fix tasks. Representative slices no longer imply early
+  completion of a larger assignment.
+- Replaced blanket approval and "prefer the stricter requirement" wording with
+  scope-aware guidance that respects user intent and existing authorization.
+- Made checks depend on changed behavior; retained release gates for new
+  tutorials and release reviews. Aligned the documented viewport matrix.
+- Clarified that source ingestion restrictions do not prohibit authorized
+  project builds/tests or browser inspection of supplied local/private sites.
+- Kept existing source-map projects usable without a forced IR migration and
+  made Interaction IR conditional on a warranted lab.
+- Reworked the README around installation, task examples, actual bundle
+  capabilities, verification limits, and dated primary references.
+- Updated manual Codex installation paths to the current documented
+  `.agents/skills` locations.
+- Removed the health check's arbitrary minimum description length and required
+  keyword list. Kept nonempty/maximum-length validation and separated bundle
+  version metadata from the health-report format version.
+
+### Compatibility and evidence
+
+- All six IR schemas and their fixture data retain their existing versions.
+- This is an instruction and documentation revision informed by Eric
+  Provencher's GPT-6 Astra article and OpenAI's model guidance; see the README
+  for source links. No model-performance or learner-outcome benchmark is claimed.
+- The companion compiler, production tutorial, and deployment remain separate
+  implementation work.
+
 ## 0.2.0 - 2026-08-19
 
 ### Added

@@ -1,6 +1,9 @@
 # Quality Gates
 
-Apply these gates before claiming that an interactive tutorial site is complete. Record the result in `reports/qa.json`.
+Apply these gates to a new tutorial, substantial redesign, or release review.
+Record the result in `reports/qa.json` or the project's equivalent report. For
+a focused change, evaluate the affected gates and preserve existing evidence
+for unchanged surfaces; do not impose a full-site review on every edit.
 
 ## Gate A. Rights and provenance
 
@@ -53,11 +56,11 @@ Pass criteria:
 - Distinct source genres are not flattened into a universal card-slider-quiz
   chapter template.
 
-Recommended thresholds:
-
-- Two to five objectives per substantial chapter.
-- At least two self-checks per substantial chapter.
-- At least one transfer task for each major concept cluster.
+Use enough objectives and checks to cover the requested cognitive task. When
+emitting this bundle's Learning IR, its schema requires three to seven
+objectives, at least three retrieval items, and at least one transfer task per
+chapter. These schema constraints do not require retrofitting an existing site
+or adding filler to a short reference entry during a focused edit.
 
 ## Gate D. Interaction correctness
 
@@ -115,12 +118,15 @@ Pass criteria:
 - State serialization restores a valid state when supported.
 - Generated build output is reproducible from source.
 
-Run at minimum:
+For a legacy single-manifest site, use the bundled validators:
 
 ```bash
-python scripts/validate_manifest.py data/tutorial-manifest.json
-python scripts/validate_site.py <production-site-root>
+python3 scripts/validate_manifest.py data/tutorial-manifest.json
+python3 scripts/validate_site.py <production-site-root>
 ```
+
+Use the target's equivalent checks for other representations. See
+[verification.md](verification.md) for script locations and test selection.
 
 ## Gate G. Performance and offline behavior
 
@@ -141,7 +147,10 @@ Pass criteria:
 
 - Editable source and production build are included.
 - Build and preview commands are documented in the final response or project configuration.
-- `tutorial-manifest.json`, `source-map.json`, and `reports/qa.json` are included.
+- Source mappings, content/interaction contracts, and the QA report are
+  included in the project's chosen representation; legacy sites use
+  `tutorial-manifest.json` and `source-map.json`, while new IR projects use
+  their linked IR artifacts.
 - Implemented and unimplemented chapters are listed.
 - Validation commands and results are reported.
 - Rights limits, assumptions, extraction uncertainty, and untested behavior are reported.
@@ -186,6 +195,6 @@ Do not describe the project as complete when any released chapter has a `fail` i
 
 A `partial` release is acceptable when its coverage and limitations are explicit. Use phrases such as "prototype for chapters 1-3" rather than "complete interactive edition."
 
-Also run [tutorial-slop-test.md](tutorial-slop-test.md). Its pre-emit critique
+Also assess the applicable items in [tutorial-slop-test.md](tutorial-slop-test.md). Its pre-emit critique
 does not replace these gates; it catches structural and product-quality failures
 that may still be schema-valid.

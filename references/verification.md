@@ -1,16 +1,36 @@
 # Verification
 
-Verification is layered. Keep exact commands, versions, exit codes, artifacts,
-and skipped checks in the audit report.
+Select verification from the changed behavior and requested delivery. Keep
+commands, results, and material limitations in the existing report or handoff;
+a small fix does not need a new reporting system.
+
+## Choose the checks
+
+| Change | Relevant evidence |
+| --- | --- |
+| Skill instructions or README | Frontmatter, local links, package integrity, and a review for conflicting instructions. No generated-site browser matrix. |
+| Copy, citation, or localized label | Source/terminology comparison, affected links, and the rendered state when layout or meaning can change. |
+| Lab model or input contract | Baseline, boundaries, invalid inputs, declared properties, presets/reset, and static fallback against the same oracle. |
+| Layout, navigation, or controls | Affected routes, representative narrow/wide states, keyboard/touch, and relevant no-JavaScript/reduced-motion behavior. |
+| New tutorial, major redesign, or release review | Applicable source, model, browser, accessibility, technical, and rights gates across the requested coverage. |
+
+Honor required repository checks. Reuse valid evidence for unchanged surfaces;
+rerun when a shared dependency or changed assumption invalidates it. Correct a
+failure and rerun affected checks, then finish once the scope is verified.
+Do not add tests that only assert documentation wording or recreate the code
+under test. An absent browser tool means browser behavior is untested, not pass.
 
 ## Skill bundle health
 
-Run:
+Run when changing or packaging this skill bundle:
 
 ```bash
 python3 scripts/check_skill_health.py
-python3 scripts/check_skill_health.py --json
 ```
+
+Use `--json` instead when a machine-readable report is needed; both forms run
+the same checks. Regenerate `MANIFEST.sha256` after bundle edits and before this
+check. A generated tutorial does not need to rerun the skill's own health check.
 
 The health check covers:
 
@@ -29,12 +49,18 @@ Draft 2020-12 validator.
 
 ## Generated tutorial checks
 
-At minimum:
+Use the target project's build and validation commands. For a site using this
+bundle's legacy `tutorial-manifest.json` format and promising offline delivery:
 
 ```bash
 python3 scripts/validate_manifest.py data/tutorial-manifest.json
 python3 scripts/validate_site.py dist --offline
 ```
+
+Resolve these scripts from the installed skill directory when the target does
+not contain them. Omit `--offline` when offline delivery is outside the product
+contract. For four-IR or other source-map projects, use the matching schema and
+cross-reference checks instead of inventing a legacy manifest to run a command.
 
 These dependency-free checks catch structural manifest, accessibility, and
 internal-link defects. They do not prove content fidelity, model correctness,
@@ -55,7 +81,7 @@ browser behavior, or WCAG conformance.
 
 ## Model verification
 
-For every lab:
+For new or changed lab behavior (and all released labs in a full release review):
 
 - unit-test the pure domain model;
 - test baseline, boundary, misconception, and invalid states;
@@ -70,10 +96,11 @@ Do not use a screenshot as proof of model correctness.
 
 ## Browser matrix
 
-Exercise:
+For a new tutorial or release review, exercise the promised behavior across
+representative routes. For a focused change, select the affected states:
 
 - production build and local preview;
-- 360, 768, 1280, 1440, and 1920 px widths;
+- 320, 375, 414, 768, 1280, and 1440 CSS-pixel widths;
 - navigation and stable anchors;
 - keyboard-only lab sequence;
 - visible focus and source drawer focus management;
@@ -89,7 +116,9 @@ observable output against a known oracle.
 
 ## Rights verification
 
-Test at least:
+For rights-gate implementation changes, test the following declared-permission
+cases. For content releases, check the actual source/asset permissions instead
+of assuming these fixtures establish them:
 
 - unknown rights block public build;
 - private-only plus `private_use: true` permits only local/private build;

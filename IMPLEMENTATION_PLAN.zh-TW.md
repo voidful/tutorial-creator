@@ -1,8 +1,10 @@
 # Tutorial Creator companion v0.1 實作規劃
 
-> Skill bundle 現為 v0.2.0；本文件保留 companion CLI / Astro 垂直切片的
+> Skill bundle 現為 v0.3.0；本文件保留 companion CLI / Astro 垂直切片的
 > v0.1 milestone。實作時 Design IR 採 v0.2.0，先選 learning macrostructure
 > 與 structural fingerprint，再編譯視覺系統。
+> 只有實作 companion toolchain 才讀本規劃；一般教材與局部修改依 SKILL.md
+> 所選模式執行，不需要重新實作整條管線。
 
 ## 1. 範圍界線
 
@@ -114,7 +116,7 @@ macrostructure，並在 Design IR 記錄七軸 fingerprint。不得把不同認�
 - 實作 orientation、reading、instrument 三種模式。
 - chapter prose 預先渲染；widget 使用局部 interactive island。
 
-驗收：360、768、1280、1440、1920 px 無非預期水平捲動；核心閱讀不依賴
+驗收：320、375、414、768、1280、1440 CSS px 無非預期水平捲動；核心閱讀不依賴
 React hydration。
 
 ### Phase 7：Bradley-Terry lab

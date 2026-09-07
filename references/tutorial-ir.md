@@ -1,7 +1,10 @@
 # Tutorial Intermediate Representations
 
-The four IRs are persistent contracts, not transient prompt text. Validate each
-artifact at the boundary where it is produced and before it is consumed.
+The four IRs are persistent contracts for new tutorial projects. Validate each
+artifact at the boundary where it is produced and before it is consumed. Reuse
+valid existing artifacts for unchanged content. An existing tutorial can retain
+an equivalent source map/content system; a focused edit is not an IR migration.
+Create an Interaction IR only for a lab that will be implemented.
 
 Normative schemas live in `assets/schemas/`.
 

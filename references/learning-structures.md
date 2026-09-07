@@ -1,7 +1,9 @@
 # Learning Structures
 
-Pick a learning macrostructure before writing page code. The structure should
-match what the learner must do; it is not a theme, framework, or chapter skin.
+Pick a learning macrostructure for a new or structurally redesigned chapter
+before writing its page code. Reuse the chapter structure for local component
+or copy edits. The structure should match what the learner must do; it is not a
+theme, framework, or chapter skin.
 
 ## Structural fingerprint
 

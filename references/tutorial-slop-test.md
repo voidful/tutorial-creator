@@ -1,7 +1,10 @@
 # Tutorial Slop Test
 
-Run these gates before delivery. A gate passes only with observable evidence;
-absence of testing is `untested`, not pass.
+Use these gates for a new tutorial, substantial redesign, or release review.
+For a focused edit, inspect affected gates without rescoring the whole product.
+A gate passes only with observable evidence; absence of testing is `untested`,
+not pass. Mark a gate `not-applicable` when the requested product excludes it
+(for example, model checks for a chapter with no lab).
 
 ## Pre-emit critique
 
@@ -18,13 +21,17 @@ Score each axis 1–5 and cite one artifact or test:
 - **Restraint:** no fabricated proof, ornamental widgets, card wall, or feature
   creep.
 
-Any score below 3 triggers revision. Record scores in `reports/qa.json` with
-evidence and unresolved items.
+For the reviewed scope, a score below 3 calls for a concrete correction or an
+explicit unresolved issue. Recheck the affected axis after the correction;
+do not loop on cosmetic self-scoring. Record scores in `reports/qa.json` or the
+existing report with evidence. Scores organize critique; they are not measured
+learner outcomes.
 
 ## A. Evidence and rights
 
 1. Intended visibility and rights status are explicit; unknown is not public.
-2. Every released factual claim references an existing Source IR record.
+2. Every released factual claim references an existing Source IR record or
+   the existing project's equivalent source mapping.
 3. Equations, figures, tables, code, captions, units, and page labels were
    compared with source evidence.
 4. Derived, illustrative, and external material is labeled and does not pose as

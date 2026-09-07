@@ -17,7 +17,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
-SCHEMA_VERSION = "0.2.0"
+BUNDLE_VERSION = "0.3.0"
+SCHEMA_VERSION = "0.2.0"  # Health-report format, independent of IR/bundle versions.
 SCHEMA_DIALECT = "https://json-schema.org/draft/2020-12/schema"
 
 REQUIRED_FILES = (
@@ -30,6 +31,7 @@ REQUIRED_FILES = (
     "CHANGELOG.md",
     "LICENSE",
     "agents/openai.yaml",
+    "references/build.md",
     "references/product-contract.md",
     "references/learning-structures.md",
     "references/study.md",
@@ -345,16 +347,15 @@ class HealthChecker:
         if frontmatter.get("name") != "tutorial-creator":
             errors.append("frontmatter name must be tutorial-creator")
         version_pattern = re.compile(
-            rf"(?m)^metadata:\s*\n\s+version:\s*[\"']?{re.escape(SCHEMA_VERSION)}[\"']?\s*$"
+            rf"(?m)^metadata:\s*\n\s+version:\s*[\"']?{re.escape(BUNDLE_VERSION)}[\"']?\s*$"
         )
         if version_pattern.search(match.group(1)) is None:
-            errors.append(f"frontmatter metadata.version must be {SCHEMA_VERSION}")
-        description = frontmatter.get("description", "")
-        if len(description) < 120:
-            errors.append("frontmatter description is too short to provide reliable triggers")
-        for trigger in ("PDF", "interactive", "tutorial"):
-            if trigger.lower() not in description.lower():
-                errors.append(f"frontmatter description must mention {trigger!r}")
+            errors.append(f"frontmatter metadata.version must be {BUNDLE_VERSION}")
+        description = frontmatter.get("description", "").strip().strip("\"'").strip()
+        if not description:
+            errors.append("frontmatter description must not be empty")
+        if len(description) > 1024:
+            errors.append("frontmatter description must not exceed 1024 characters")
         body = text[match.end():]
         for mode in ("build", "audit", "redesign", "study"):
             if f"tutorial-creator {mode}" not in body:
@@ -949,6 +950,7 @@ def main(argv: Iterable[str] | None = None) -> int:
     if args.json:
         payload = {
             "skill": "tutorial-creator",
+            "bundle_version": BUNDLE_VERSION,
             "schema_version": SCHEMA_VERSION,
             "root": str(args.root.resolve()),
             "valid": failed == 0,

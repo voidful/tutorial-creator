@@ -1,5 +1,10 @@
 # Architecture
 
+This document describes the companion compiler architecture. Use it when that
+toolchain is part of the request. The skill bundle supplies its contracts and
+examples; a focused edit to an existing tutorial can use equivalent project
+representations without implementing this pipeline.
+
 ## Product definition
 
 Tutorial Creator is an evidence-constrained tutorial compiler. It translates

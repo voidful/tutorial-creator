@@ -1,8 +1,9 @@
 # Audit Mode
 
-Audit is read-only. Inspect the source manifests, IRs, authored content, model
-code, static fallback, rendered site, and tests that are in scope. Do not edit or
-redesign.
+An audit-only request is read-only. Inspect the source manifests, IRs or
+equivalent source maps, content, model code, fallback, rendered site, and tests
+within the requested scope. If the user asks to audit and fix, use findings to
+implement and verify those fixes; the mode name does not cancel that request.
 
 ## Finding contract
 
@@ -43,7 +44,9 @@ untested or unavailable surfaces.
    representative viewports.
 7. Production build, links, no-JavaScript, offline, bundle loading, and console.
 
-Use `quality-gates.md` and `tutorial-slop-test.md`. A successful page load is not
+Use the applicable gates in `quality-gates.md` and `tutorial-slop-test.md`.
+A missing bundle-specific IR is not itself a defect in a site with equivalent
+traceability. A successful page load is not
 evidence that the lab works. A screenshot is not evidence that the model is
 correct. Schema validity is not evidence that a source equation was extracted
 faithfully.

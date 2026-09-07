@@ -119,7 +119,9 @@ Every interactive component family specifies:
 
 ## Visual QA
 
-Inspect at 360, 768, 1280, 1440, and 1920 px. Verify:
+For a new tutorial or full visual review, inspect at 320, 375, 414, 768, 1280,
+and 1440 CSS pixels. For a focused edit, choose affected narrow/wide states.
+Verify:
 
 - no unexpected horizontal overflow;
 - stable line length and hierarchy;
@@ -130,6 +132,6 @@ Inspect at 360, 768, 1280, 1440, and 1920 px. Verify:
 - keyboard focus is visible in every mode.
 
 Automated screenshots help compare states but do not replace source fidelity or
-accessibility review. Also verify 320, 375, and 414 px: long headings, equations,
-tables, clickable labels, and image-bearing grids must reflow without horizontal
-overflow or hover-only behavior.
+accessibility review. Long headings, equations, tables, clickable labels, and
+image-bearing grids must reflow without horizontal overflow or hover-only
+behavior.

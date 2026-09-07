@@ -3,6 +3,31 @@
 以下 prompt 假設已安裝或附上本 skill。把 `<...>` 替換成實際資料；不要在
 沒有授權證據時把輸出指定成公開發布。
 
+這些是傳給 agent 的任務描述，不是 shell 指令。一般修改直接說明目標即可，
+不用每次附上整套規格。沿用對話中已確定的範圍與授權；有關鍵缺口時先完成
+不依賴該資訊的工作，再提出精確問題。
+
+## 小幅修改與完整交付
+
+```text
+使用 $tutorial-creator，修正 <chapter/component> 的 <具體問題>。
+沿用目前來源對照、章節結構與技術棧，完成修正並檢查受影響的行為。
+不用為這次局部修改建立整套 IR 或重做全書稽核；回報修改與實際驗證結果。
+```
+
+```text
+使用 $tutorial-creator，稽核並修正 <target> 的互動與靜態 fallback。
+先以來源和模型 oracle 確認問題，接著完成修正、執行相關檢查並處理回歸。
+這次包含修改，不要停在 findings。保留與任務無關的使用者變更。
+```
+
+```text
+使用 $tutorial-creator，把 <我有權使用的來源> 第 1–3 章做成繁體中文本機教材。
+先完成代表章節以確認結構，再繼續完成三章；代表章節不是額外審批點。
+互動有教學價值才做，否則使用經核對的靜態例題。完成後交付可執行成果、
+來源對照、檢查結果與未驗證項目。這次交付範圍到本機成果。
+```
+
 ## 0. Study / Audit / Redesign
 
 ```text
@@ -22,7 +47,8 @@ major、minor 與 untested 數量。
 使用 $tutorial-creator redesign <target>。保留 Source IR、stable source IDs、
 factual claim intent、routes 與 working model logic；先診斷舊結構，再選符合
 assessed cognitive task 的 learning macrostructure，更新 Learning/Interaction/
-Design IR 後才改 UI。不要刪除 production files，除非我明確批准刪除清單。
+Design IR（或現有等價資料）後才改 UI。必要的元件重構包含在本次修改內；
+刪除無關路由或使用者資料若超出本次授權，才另行確認。
 ```
 
 ## 1. 只有 PDF：private vertical slice
@@ -35,7 +61,7 @@ Design IR 後才改 UI。不要刪除 production files，除非我明確批准�
 先做 PDF preflight，辨識目錄、頁碼偏移、文字層、公式、圖表、程式碼、頁首
 頁尾與擷取風險。選一章能代表正文加公式或圖表的章節做完整 vertical slice：
 Source IR、Learning IR、Interaction IR、Design IR、source-bound tutorial
-prose、一個通過 Interaction Value Score 的核心 lab、三個 retrieval checks、
+prose、有價值才實作的 lab、三個 retrieval checks、
 misconception、transfer task、static fallback 與 QA report。
 
 保留來源語言；若是繁體中文，使用 zh-TW 與台灣術語。最後列出實際驗證命令、

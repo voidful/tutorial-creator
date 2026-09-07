@@ -2,6 +2,11 @@
 
 Copy the prompt below into Codex from the root of the repository where you want the implementation.
 
+This is the separate companion-toolchain implementation brief. Load it only
+when that product is requested; ordinary tutorial edits use `SKILL.md` and the
+relevant mode reference. The skill bundle is v0.3.0; the companion milestone
+below remains v0.1.0.
+
 ```text
 You are implementing a production-grade open Agent Skill and companion toolchain named `tutorial-creator`.
 
@@ -12,9 +17,9 @@ This is not a PDF viewer, a generic summary generator, a marketing landing page,
 OPERATING RULES
 
 1. Work autonomously. Do not ask for routine clarification. Make reasonable assumptions and record them in `PROGRESS.md` and `docs/assumptions.md`.
-2. Read the current repository, `AGENTS.md`, existing package manifests, and local instructions before editing.
+2. Inspect applicable `AGENTS.md`, package manifests, and files relevant to the current phase. Read other specifications when their contracts become relevant.
 3. Preserve unrelated files and user changes. Do not rewrite the repository wholesale when an incremental implementation is possible.
-4. Do not push, publish, deploy, or open a pull request unless explicitly instructed.
+4. Push, publish, deploy, or open a pull request only within the user's authorized scope. Existing authorization for the same action remains valid. Prepare the implementation and checks before asking for any still-needed release decision.
 5. Make small, coherent commits only when the environment and user instructions allow commits. Otherwise leave a clean working tree summary.
 6. Never claim a test passed unless you ran it and captured the actual result.
 7. Never silently replace a difficult core feature with a stub. A narrow working vertical slice is better than broad placeholder code.
@@ -22,9 +27,9 @@ OPERATING RULES
 9. Do not reproduce copyrighted material publicly unless `rights-manifest.yaml` permits redistribution. Implement the gate even for the demo.
 10. Use short, precise documentation. Separate source facts, generated interpretations, and assumptions.
 
-READ THESE SPECIFICATIONS FIRST
+SPECIFICATION MAP — LOAD BY PHASE
 
-The repository should contain, or this prompt is accompanied by, the following files:
+The repository should contain, or this prompt is accompanied by, the following files. Start with `SKILL.md` and the architecture; read extraction, model, design, and verification details when working on those phases:
 
 - `SKILL.md`
 - `IMPLEMENTATION_PLAN.zh-TW.md`
@@ -39,7 +44,7 @@ The repository should contain, or this prompt is accompanied by, the following f
 - `assets/schemas/*.schema.json`
 - `assets/templates/*`
 
-Treat `SKILL.md` as the product contract. Treat the JSON Schemas as normative. When this prompt conflicts with `SKILL.md`, prefer the stricter requirement and document the conflict.
+Use the user's current request to determine scope, subject to higher-priority host instructions. `SKILL.md` provides workflow defaults; the JSON Schemas define emitted artifact formats. Resolve conflicts by authority and applicability, not by automatically choosing the stricter wording. If an unresolved conflict prevents required work, identify the exact file and instruction and explain which action depends on clarification.
 
 PRIMARY GOAL
 
@@ -782,7 +787,7 @@ Phase 9. End-to-end automation
 - Implement `all`.
 - Implement clean-checkout demo script.
 - Add CI.
-- Run every command from documentation.
+- Run the documented local build, validation, and fixture commands relevant to this milestone. Installation, migration, publishing, and deployment examples run only when included in the authorized task.
 
 Phase 10. Final hardening
 - Remove dead code and placeholders.
@@ -823,7 +828,7 @@ TypeScript unit tests:
 
 Browser tests:
 - homepage and chapter navigation;
-- chapter content at 360, 768, 1280, 1440, and 1920 widths;
+- chapter content at 320, 375, 414, 768, 1280, and 1440 CSS-pixel widths;
 - no unexpected horizontal overflow;
 - keyboard-only lab operation;
 - visible focus;

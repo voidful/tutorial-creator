@@ -46,13 +46,16 @@ use of confidential content by external services are not routine defaults.
 
 ## Outputs
 
-A complete tutorial project contains:
+For focused edits, retain the existing representation and update the affected
+content, bindings, behavior, and checks. Study and audit requests produce
+diagnoses unless implementation is also requested.
+
+A new tutorial project contains:
 
 - rights and book manifests;
-- Source, Learning, Interaction, and Design IR;
+- Source, Learning, and Design IR, plus Interaction IR for warranted labs;
 - source-bound chapter content;
-- interaction model code and deterministic tests;
-- static fallbacks;
+- interaction model code, deterministic tests, and static fallbacks for each lab;
 - local licensed assets;
 - a production build;
 - audit reports and known limitations.
@@ -88,7 +91,7 @@ documented reduced contract.
 
 ## Definition of done
 
-Use `references/verification.md` and `references/quality-gates.md`. At minimum:
+For a new tutorial or release, use `verification.md` and `quality-gates.md`:
 
 - released content passes rights and provenance gates;
 - equations, units, figures, and test oracles are manually checked;
@@ -97,4 +100,6 @@ Use `references/verification.md` and `references/quality-gates.md`. At minimum:
 - known partial coverage is visible in the product and the delivery report;
 - exact commands and artifact paths are reproducible.
 
-Do not use "complete" for a representative chapter prototype.
+Completion is relative to the request. A verified one-chapter tutorial can
+complete a one-chapter assignment. A representative chapter does not complete
+a request for the whole book, and a local build does not establish publication.

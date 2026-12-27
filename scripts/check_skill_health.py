@@ -14,6 +14,7 @@ import math
 import re
 import sys
 from dataclasses import asdict, dataclass
+from html.parser import HTMLParser
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -302,6 +303,34 @@ class SchemaSubsetValidator:
         return type(value).__name__
 
 
+class LabFixture(HTMLParser):
+    """Capture the static parts of the self-contained example without running JS."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.inputs: dict[str, dict[str, str]] = {}
+        self.presets: dict[str, str] = {}
+        self.sources: list[str] = []
+        self.in_sources = False
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        fields = {name: value or "" for name, value in attrs}
+        if tag == "input" and "id" in fields:
+            self.inputs[fields["id"]] = fields
+        elif tag == "option" and "data-values" in fields:
+            self.presets[fields.get("value", "")] = fields["data-values"]
+        elif tag == "section":
+            self.in_sources = fields.get("id") == "sources"
+
+    def handle_data(self, data: str) -> None:
+        if self.in_sources:
+            self.sources.append(data.strip())
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "section":
+            self.in_sources = False
+
+
 class HealthChecker:
     def __init__(self, root: Path) -> None:
         self.root = root.resolve()
@@ -318,6 +347,7 @@ class HealthChecker:
             ("examples_parse", self.check_examples_parse),
             ("schema_conformance", self.check_schema_conformance),
             ("cross_ir_contracts", self.check_cross_ir_contracts),
+            ("offline_example", self.check_offline_example),
             ("checksum_manifest", self.check_checksum_manifest),
         )
         results: list[CheckResult] = []
@@ -816,6 +846,40 @@ class HealthChecker:
                     f"chapter structure has unknown primary {item.get('primary')!r}"
                 )
 
+        return errors
+
+    def check_offline_example(self) -> list[str]:
+        source = self.root / "examples" / "static-site" / "index.html"
+        spec = self.examples.get("bradley-terry.interaction.json")
+        if not source.is_file() or not spec:
+            return ["offline example needs both index.html and its interaction fixture"]
+        lab = LabFixture()
+        lab.feed(source.read_text(encoding="utf-8"))
+        lab.close()
+        errors = []
+        records = {item["source_id"]: item["content"]["value"] for item in self.source_records}
+        for source_id in spec["source_ids"]:
+            if source_id not in lab.sources or records.get(source_id) not in lab.sources:
+                errors.append(f"offline lab missing source ID or exact excerpt: {source_id}")
+
+        controls = {
+            "reward_winner": ("winner-reward", "winner-range"),
+            "reward_loser": ("loser-reward", "loser-range"),
+            "temperature": ("temperature", "temperature-range"),
+        }
+        for item in spec["inputs"]:
+            for key in controls[item["id"]]:
+                observed = lab.inputs.get(key, {})
+                for attr, prop in (("min", "minimum"), ("max", "maximum"),
+                                   ("step", "step"), ("value", "default")):
+                    if observed.get(attr) != str(item[prop]):
+                        errors.append(f"offline lab {key} {attr} differs from {item['id']}")
+        expected = {
+            item["id"]: ",".join(str(item["values"][key]) for key in controls)
+            for item in spec["presets"]
+        }
+        if expected != lab.presets:
+            errors.append("offline lab presets differ from the interaction fixture")
         return errors
 
     def check_checksum_manifest(self) -> list[str]:

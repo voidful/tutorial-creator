@@ -94,6 +94,27 @@ The [companion implementation prompt](CODEX_IMPLEMENTATION_PROMPT.md),
 product. Load them when implementing it; installing this skill does not install
 or run that toolchain.
 
+## Open a complete offline example
+
+Open [the preference lab](examples/static-site/index.html) in a browser. You can
+copy this one file to a disconnected device. The CSS, JavaScript, chart and
+source excerpts are embedded. The **Sources** link identifies the synthetic
+chapter, page and records in [the source fixture](examples/source-ir.jsonl).
+No PDF or external service is needed.
+
+1. Predict what happens when both rewards increase by the same amount.
+2. Change **Winner reward** from 2 to 1. The probability changes from 0.880797
+   to 0.731059. Select **Same gap, shifted by 4** to recover the original result.
+3. Press **Swap** for 0.119203. **Reset** restores the original inputs.
+   Try zero temperature and check that the stale result disappears.
+4. Turn off JavaScript to read the worked example and sources. When JavaScript
+   runs, only the submitted prediction is kept in the tab's session storage
+   where available. The page makes no external requests.
+
+The [interaction fixture](examples/bradley-terry.interaction.json) defines
+the seven cases, input bounds and expected relationships. Run the checks
+below from the bundle root before handing over the example.
+
 ## Validate this bundle
 
 Python 3.10 or newer is sufficient; no Python packages are required:
@@ -109,7 +130,7 @@ For machine-readable health output, use
 
 The health check covers package structure, frontmatter, local documentation
 links, agent metadata, schemas, examples, cross-IR references, numeric fixture
-consistency, and `MANIFEST.sha256`. The other two commands validate the supplied
+consistency, offline example references, input bounds, presets, and `MANIFEST.sha256`. The other two commands validate the supplied
 manifest and static HTML fixture.
 
 These checks validate the bundle and fixtures. They do not establish real PDF

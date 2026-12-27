@@ -1,30 +1,371 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Preference Models — Static Validation Fixture</title>
-  </head>
-  <body>
-    <a href="#main">Skip to content</a>
-    <main id="main">
-      <h1>Preference Models</h1>
-      <p>
-        This local fixture verifies the deterministic structure and offline
-        checks in <code>validate_site.py</code>.
-      </p>
-      <nav aria-label="On this page">
-        <a href="#lab">Static lab example</a>
-      </nav>
-      <section id="lab" aria-labelledby="lab-title">
-        <h2 id="lab-title">Static lab example</h2>
-        <form>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preference Models · Bradley–Terry lab</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f4f1e8; --surface: #fffdf8; --plot: #f7f8f7; --soft: #e8efe9;
+      --ink: #18201c; --secondary: #526058; --active: #176b55; --inverse: #f9fbfa;
+      --line: #cbd3cd; --edge: #64736a; --error: #a12b2b; --focus: #005fcc;
+      --serif: ui-serif, Georgia, 'Noto Serif TC', serif;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #161d1a; --surface: #1b2520; --plot: #202c26; --soft: #263932;
+        --ink: #f4f1e8; --secondary: #bac9c2; --active: #8fe3bc; --inverse: #16291f;
+        --line: #43594f; --edge: #91a89b; --error: #ffa69e; --focus: #98caff;
+      }
+    }
+    * { box-sizing: border-box }
+    [hidden] { display: none !important }
+    body { margin: 0 auto; padding: 0 clamp(16px, 5vw, 64px) 48px; max-width: 1160px;
+      color: var(--ink); background: var(--paper); font: 1rem/1.55 system-ui, sans-serif }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px }
+    a { color: var(--active); text-underline-offset: 4px }
+    nav, .row, .pair, .controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
+    nav { min-height: 64px; border-bottom: 1px solid var(--edge); gap: 22px }
+    nav a, .skip, summary { display: inline-flex; align-items: center; min-height: 44px }
+    nav strong { margin-right: auto; letter-spacing: .1em }
+    .skip { position: fixed; top: -8rem; background: var(--surface); padding: 0 20px; z-index: 2 }
+    .skip:focus { top: 8px }
+    h1, h2, p, figure, dl { margin: 0 }
+    h1, h2 { font: 500 2rem/1.12 var(--serif); letter-spacing: -.025em }
+    h1 { font-size: clamp(2.35rem, 5vw, 3.8rem); margin: 28px 0 12px }
+    .lead { font: 1.22rem/1.5 var(--serif); max-width: 67ch }
+    .lead a { white-space: nowrap }
+    .eyebrow, nav strong { font: 650 .84rem/1.4 var(--mono); text-transform: uppercase; color: var(--active) }
+    code { font: .92em/1.6 var(--mono); overflow-wrap: anywhere }
+    small, figcaption, .hint { color: var(--secondary); font-size: .9rem }
+    summary { cursor: pointer; font-weight: 600; color: var(--active); gap: .6em }
+    summary::before { content: "+"; font-family: var(--mono) }
+    details[open] > summary::before { content: "−" }
+    #predict { padding: 4px 0; margin: 14px 0 20px; border-block: 1px solid var(--line) }
+    .row { padding-block: 6px }
+    input, button, select { font: inherit; min-height: 44px; min-width: 44px; max-width: 100%;
+      color: inherit; border: 1px solid var(--edge); background: var(--surface); border-radius: 4px }
+    input[type=number], button, select { padding: 6px 12px }
+    input[type=number] { text-align: right; width: 6rem; font: 1rem var(--mono) }
+    input[aria-invalid=true] { border: 2px solid var(--error) }
+    input[type=range] { width: 100%; accent-color: var(--active); cursor: pointer; margin: 0 }
+    button { font-weight: 600; cursor: pointer }
+    button:hover { background: var(--soft) }
+    button.primary { background: var(--active); color: var(--inverse); border-color: transparent }
+    button:disabled { opacity: .55; cursor: auto }
+    #lab { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.2fr);
+      border: 1px solid var(--line); background: var(--surface) }
+    .parameters, .result { padding: clamp(20px, 3vw, 32px) }
+    .parameters label { font-weight: 600 }
+    .pair { justify-content: space-between; gap: 4px }
+    #preset { width: 100%; margin: 8px 0 24px }
+    .controls { margin-top: 10px }
+    .controls button { flex: 1 1 45% }
+    #error { color: var(--error); font-weight: 600; margin-block: 8px }
+    .result { background: var(--plot); border-left: 1px solid var(--line); font-variant-numeric: tabular-nums }
+    #probability { display: block; font: 500 clamp(2rem, 6vw, 3.6rem)/1.25 var(--mono);
+      letter-spacing: -.05em; color: var(--active); margin: 8px 0 0 }
+    #equation { font: 1rem/1.7 var(--mono); overflow-wrap: anywhere }
+    #mechanism { margin: 6px 0 16px }
+    #curve { width: 100%; display: block; color: var(--secondary); margin-top: 12px }
+    #curve text { font: 16px var(--mono); fill: currentColor }
+    #curve .axis { stroke: var(--edge); fill: none }
+    #curve .guide { stroke: var(--edge); stroke-dasharray: 4 5; fill: none }
+    #line { fill: none; stroke: var(--active); stroke-width: 3.5; stroke-linecap: round }
+    #point { fill: var(--active); stroke: var(--plot); stroke-width: 3 }
+    figcaption { text-align: center }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; margin-top: 12px }
+    th, td { border-bottom: 1px solid var(--line); padding: 6px 0; text-align: left }
+    td, thead th:last-child { text-align: right; font-family: var(--mono) }
+    #explain, #sources, #fallback { padding-top: 32px; max-width: 68ch; overflow-wrap: anywhere }
+    h2 { font-size: 1.75rem; margin: 0 0 12px }
+    #sources p, #explain p { margin-bottom: 12px }
+    dt { margin-top: 16px; font-weight: 600 }
+    dd { margin: 4px 0 0 }
+    .mobile-reading { display: none }
+    @media (max-width: 720px) {
+      .mobile-reading { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap;
+        align-items: center; justify-content: space-between; padding: 10px 16px;
+        margin: -16px -16px 16px; background: var(--soft); color: var(--active) }
+      .mobile-reading b { font: 600 1.18rem var(--mono) }
+      .parameters :is(input, select, button) { scroll-margin-top: 70px }
+      #lab { grid-template-columns: 100% }
+      .result { border-top: 1px solid var(--line); border-left: 0 }
+      .parameters, .result { padding: 16px }
+      nav { gap: 16px }
+      #curve text { font-size: 20px }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="On this page">
+    <strong>Chapter 01</strong>
+    <a href="#explain">Formula</a>
+    <a href="#sources">Sources</a>
+  </nav>
+  <main id="main" tabindex="-1">
+    <h1>Preference Models</h1>
+    <p class="lead">Which response will a person prefer? Give each response a reward, then see how
+      the Bradley–Terry model turns their difference into a probability. <a href="#equation-source">[1]</a></p>
+
+    <details id="predict" hidden>
+      <summary>Predict first · What if both rewards go up by 100?</summary>
+      <div class="row">
+        <label for="prediction">The probability will</label>
+        <select id="prediction">
+          <option value="">Choose an answer</option>
+          <option value="increase">Increase</option>
+          <option value="decrease">Decrease</option>
+          <option value="unchanged">Stay unchanged</option>
+        </select>
+        <button id="check" type="button">Check</button>
+      </div>
+      <p role="status" id="feedback"></p>
+    </details>
+
+    <section id="lab" aria-label="Bradley–Terry preference lab" hidden>
+      <div class="parameters">
+        <div class="mobile-reading" aria-hidden="true">Probability <b id="compact"></b></div>
+        <label for="preset" class="eyebrow">Try a case</label>
+        <select id="preset">
+          <option value="" disabled>Custom settings</option>
+          <option value="equal" data-values="0,0,1">Equal rewards</option>
+          <option value="small-gap" data-values="0.5,0,1">Small gap</option>
+          <option value="gap-two" data-values="2,0,1" selected>Difference of 2</option>
+          <option value="shifted-gap-two" data-values="6,4,1">Same gap, shifted by 4</option>
+          <option value="swapped" data-values="0,2,1">Swapped</option>
+          <option value="saturated-positive" data-values="8,-8,0.25">Large positive gap</option>
+          <option value="saturated-negative" data-values="-8,8,0.25">Large negative gap</option>
+        </select>
+        <div class="pair">
           <label for="winner-reward">Winner reward</label>
-          <input id="winner-reward" name="winner-reward" type="number" value="2">
-          <button type="reset">Reset</button>
-        </form>
-        <p>The verified default probability is approximately 0.880797.</p>
-      </section>
-    </main>
-  </body>
+          <input id="winner-reward" type="number" min="-8" max="8" step="0.1" value="2" required aria-describedby="error">
+        </div>
+        <input type="range" id="winner-range" aria-label="Adjust winner reward" min="-8" max="8" step="0.1" value="2">
+        <div class="pair">
+          <label for="loser-reward">Loser reward</label>
+          <input id="loser-reward" type="number" min="-8" max="8" step="0.1" value="0" required aria-describedby="error">
+        </div>
+        <input type="range" id="loser-range" aria-label="Adjust loser reward" min="-8" max="8" step="0.1" value="0">
+        <div class="pair">
+          <label for="temperature">Temperature</label>
+          <input id="temperature" type="number" min="0.25" max="4" step="0.05" value="1" required aria-describedby="error">
+        </div>
+        <input type="range" id="temperature-range" aria-label="Adjust temperature" min="0.25" max="4" step="0.05" value="1">
+        <p id="error" role="alert" hidden></p>
+        <div class="controls">
+          <button id="swap" class="primary" type="button">Swap</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <p class="hint" style="margin-top:16px">Rewards range from −8 to 8. Temperature ranges from
+          0.25 to 4. Raise it to move the probability closer to a tie.</p>
+      </div>
+
+      <div class="result">
+        <div class="eyebrow">Probability of preferring the winner</div>
+        <output id="probability" aria-label="Preference probability"
+                for="winner-reward loser-reward temperature">0.880797</output>
+        <div id="calculation">
+          <p id="equation"></p>
+          <p id="mechanism"></p>
+          <figure>
+            <svg id="curve" viewBox="0 0 420 218" role="img" aria-labelledby="chart-title chart-description">
+              <title id="chart-title">Sigmoid curve</title>
+              <desc id="chart-description">The dot marks the current probability.</desc>
+              <path class="axis" d="M 50 14 V 176 H 398"></path>
+              <path class="guide" d="M 50 95 H 398 M 224 14 V 176"></path>
+              <text x="38" y="21" text-anchor="end">1</text>
+              <text x="38" y="101" text-anchor="end">0.5</text>
+              <text x="38" y="179" text-anchor="end">0</text>
+              <text id="left" x="50" y="204" text-anchor="middle">−6</text>
+              <text x="224" y="204" text-anchor="middle">0</text>
+              <text id="right" x="398" y="204" text-anchor="middle">6</text>
+              <path id="line"></path>
+              <circle id="point" r="8"></circle>
+            </svg>
+            <figcaption>Scaled reward difference (x)</figcaption>
+          </figure>
+          <table aria-label="Original and swapped probabilities">
+            <tbody>
+              <tr><th scope="row">Original</th><td id="original"></td></tr>
+              <tr><th scope="row">Swapped</th><td id="swapped"></td></tr>
+            </tbody>
+          </table>
+          <details>
+            <summary>Curve data</summary>
+            <table aria-label="Sigmoid values at scaled reward differences">
+              <thead><tr><th scope="col">x</th><th scope="col">Probability</th></tr></thead>
+              <tbody id="points"></tbody>
+            </table>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="fallback">
+      <h2>Worked example</h2>
+      <p>At temperature 1, rewards 2 and 0 give a difference of 2 and a probability of
+        0.880797. Swapping the rewards gives 0.119203. With rewards 102 and 100 the
+        difference is still 2, so the probability is still 0.880797.</p>
+    </section>
+
+    <section id="explain" tabindex="-1">
+      <h2>How the formula works</h2>
+      <p>Call the two responses “winner” and “loser” for the comparison. The labels stay fixed
+        as you change the scores, so the winner can have the lower score.</p>
+      <p>Subtract the loser reward from the winner reward and divide by a positive temperature
+        to get <em>x</em>. The sigmoid <code>p = 1 / (1 + exp(−x))</code> turns
+        that number into a probability. <a href="#equation-source">[1]</a></p>
+      <p>At a tie the probability is 0.5. A common shift cancels out. <a href="#shift-source">[2]</a>
+        Swapping the rewards changes the sign of <em>x</em>, so the probabilities add to 1.</p>
+      <p>Try rewards 4 and 0 with temperature 2. Can you explain why you get the same result as
+        rewards 2 and 0 with temperature 1?</p>
+    </section>
+
+    <section id="sources" tabindex="-1">
+      <h2>Sources</h2>
+      <p>This lesson uses an authored, synthetic example. The excerpts below are included
+        for offline reference. Find these records in <code>examples/source-ir.jsonl</code>,
+        version <code>synthetic-book-v1</code>, chapter 1, PDF page 3.</p>
+      <dl>
+        <dt id="equation-source">[1] Preference formula</dt>
+        <dd><code>synthetic/ch01/p3/equation-001</code></dd>
+        <dd><var>p</var> = σ((<var>r</var><sub>w</sub> − <var>r</var><sub>l</sub>) / <var>t</var>)</dd>
+        <dd><details><summary>Original TeX</summary><code>p = \sigma\!\left((r_w-r_l)/t\right)</code></details></dd>
+        <dt id="shift-source">[2] Common shift</dt>
+        <dd><code>synthetic/ch01/p3/paragraph-002</code></dd>
+        <dd>Only the reward difference enters the sigmoid, so adding the same constant to both rewards leaves the probability unchanged.</dd>
+      </dl>
+      <p class="hint">Probabilities are rounded to six decimal places. The seven cases and input ranges
+        come from <code>examples/bradley-terry.interaction.json</code>. The chart is calculated on this page.</p>
+    </section>
+  </main>
+  <script>
+    "use strict";
+    const byId = id => document.getElementById(id);
+    const numbers = ["winner-reward", "loser-reward", "temperature"].map(byId);
+    const ranges = ["winner-range", "loser-range", "temperature-range"].map(byId);
+    const preset = byId("preset");
+    const concise = x => String(Number(x.toFixed(4)));
+
+    function sigmoid(x) {
+      if (x >= 0) return 1 / (1 + Math.exp(-x));
+      const e = Math.exp(x);
+      return e / (1 + e);
+    }
+
+    function plot(x) {
+      const limit = Math.max(6, Math.ceil(Math.abs(x)));
+      const cx = n => 224 + 174 * n / limit;
+      const cy = n => 176 - 162 * sigmoid(n);
+      const coords = Array.from({length: 401}, (_, i) => {
+        const n = limit * (i / 200 - 1);
+        return `${cx(n).toFixed(2)},${cy(n).toFixed(2)}`;
+      });
+      byId("line").setAttribute("d", "M" + coords.join(" L"));
+      byId("point").setAttribute("cx", cx(x));
+      byId("point").setAttribute("cy", cy(x));
+      byId("left").textContent = "−" + limit;
+      byId("right").textContent = limit;
+      byId("chart-description").textContent =
+        `Scaled gap ${concise(x)} gives probability ${sigmoid(x).toFixed(6)}. The curve is steepest near zero.`;
+      const points = byId("points");
+      points.replaceChildren();
+      for (const n of [...new Set([-limit, -2, 0, Number(x.toFixed(12)), 2, limit])].sort((a, b) => a - b)) {
+        const row = points.insertRow();
+        row.insertCell().textContent = concise(n);
+        row.insertCell().textContent = sigmoid(n).toFixed(6);
+      }
+    }
+
+    function update() {
+      const errors = [];
+      numbers.forEach((field, index) => {
+        if (field.validity.valid) {
+          field.removeAttribute("aria-invalid");
+          ranges[index].value = field.value;
+        } else {
+          field.setAttribute("aria-invalid", "true");
+          errors.push(`${field.labels[0].textContent} must be ${field.min} to ${field.max} in steps of ${field.step}.`);
+        }
+      });
+      const invalid = errors.length > 0;
+      byId("swap").disabled = invalid;
+      byId("error").hidden = !invalid;
+      byId("error").textContent = errors.join(" ");
+      byId("calculation").hidden = invalid;
+      if (invalid) {
+        byId("compact").textContent = byId("probability").textContent = "—";
+        return;
+      }
+      const [winner, loser, temperature] = numbers.map(input => input.valueAsNumber);
+      const gap = winner - loser;
+      const x = gap / temperature;
+      const probability = sigmoid(x).toFixed(6);
+      byId("equation").textContent =
+        `x = (${winner} − ${loser < 0 ? "(" + loser + ")" : loser}) / ${temperature} ≈ ${concise(x)}`;
+      byId("mechanism").textContent = gap === 0
+        ? "Equal rewards give each response an even chance."
+        : `The gap is ${concise(gap)}. The ${gap > 0 ? "winner" : "loser"} has the higher reward.`;
+      byId("compact").textContent = byId("probability").textContent = probability;
+      byId("original").textContent = probability;
+      byId("swapped").textContent = sigmoid(-x).toFixed(6);
+      plot(x);
+    }
+
+    function applyPreset() {
+      const values = preset.selectedOptions[0].dataset.values.split(",");
+      numbers.forEach((input, i) => { input.value = values[i]; });
+      update();
+    }
+
+    numbers.forEach((input, index) => {
+      input.addEventListener("input", () => {
+        preset.value = "";
+        update();
+      });
+      ranges[index].addEventListener("input", event => {
+        preset.value = "";
+        input.value = event.target.value;
+        update();
+      });
+    });
+    preset.addEventListener("change", applyPreset);
+    byId("swap").addEventListener("click", () => {
+      [numbers[0].value, numbers[1].value] = [numbers[1].value, numbers[0].value];
+      preset.value = "";
+      update();
+    });
+    byId("reset").addEventListener("click", () => {
+      preset.value = "gap-two";
+      applyPreset();
+    });
+
+    const prediction = byId("prediction");
+    const storageKey = "tutorial:synthetic-book-v1:bt:prediction";
+    try {
+      const saved = sessionStorage.getItem(storageKey);
+      if (["increase", "decrease", "unchanged"].includes(saved)) prediction.value = saved;
+    } catch { /* Reading from a local file may disable storage. */ }
+    prediction.addEventListener("change", () => { byId("feedback").textContent = ""; });
+    byId("check").addEventListener("click", () => {
+      if (!prediction.value) {
+        byId("feedback").textContent = "Choose a prediction first.";
+        return;
+      }
+      const verdict = prediction.value === "unchanged" ? "Correct." : "Try again.";
+      byId("feedback").textContent =
+        `${verdict} 102 − 100 and 2 − 0 both give 2. With the same temperature the probability stays unchanged.`;
+      try { sessionStorage.setItem(storageKey, prediction.value); } catch { /* Optional tab storage. */ }
+    });
+
+    applyPreset();
+    byId("fallback").hidden = true;
+    byId("predict").hidden = false;
+    byId("lab").hidden = false;
+  </script>
+</body>
 </html>

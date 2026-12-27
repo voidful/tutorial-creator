@@ -63,6 +63,11 @@
     #preset { width: 100%; margin: 8px 0 24px }
     .controls { margin-top: 10px }
     .controls button { flex: 1 1 45% }
+    #shift { width: 100%; margin-top: 12px }
+    #shift-result { margin-top: 12px; font-variant-numeric: tabular-nums }
+    #shift-result table { font-size: .83rem }
+    #shift-result td:nth-child(2) { text-align: left; padding: 6px; overflow-wrap: anywhere }
+    #shift-result caption { text-align: left; font-weight: 600 }
     #error { color: var(--error); font-weight: 600; margin-block: 8px }
     .result { background: var(--plot); border-left: 1px solid var(--line); font-variant-numeric: tabular-nums }
     #probability { display: block; font: 500 clamp(2rem, 6vw, 3.6rem)/1.25 var(--mono);
@@ -124,6 +129,7 @@
         <button id="check" type="button">Check</button>
       </div>
       <p role="status" id="feedback"></p>
+      <p class="hint">Use “Compare +100” below to test the prediction without typing values outside the slider range.</p>
     </details>
 
     <section id="lab" aria-label="Bradley–Terry preference lab" hidden>
@@ -159,6 +165,18 @@
         <div class="controls">
           <button id="swap" class="primary" type="button">Swap</button>
           <button id="reset" type="button">Reset</button>
+        </div>
+        <button id="shift" type="button" aria-expanded="false" aria-controls="shift-result">Compare +100</button>
+        <div id="shift-result" hidden>
+          <table>
+            <caption>Same temperature, two reward pairs</caption>
+            <thead><tr><th scope="col">Pair</th><th scope="col">Rewards</th><th scope="col">Probability</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Base</th><td id="pair-base"></td><td id="base-p"></td></tr>
+              <tr><th scope="row">+100</th><td id="pair-offset"></td><td id="offset-p"></td></tr>
+            </tbody>
+          </table>
+          <p class="hint" id="comparison" role="status"></p>
         </div>
         <p class="hint" style="margin-top:16px">Rewards range from −8 to 8. Temperature ranges from
           0.25 to 4. Raise it to move the probability closer to a tie.</p>
@@ -281,6 +299,20 @@
       }
     }
 
+    let comparing = false;
+    function compareShift(winner, loser, temperature, probability) {
+      // The sliders accept tenths. Shift in those units before subtracting.
+      const high = Math.round(10 * winner) + 1000;
+      const low = Math.round(10 * loser) + 1000;
+      const gap = (high - low) / 10;
+      const shifted = sigmoid(gap / temperature).toFixed(6);
+      byId("pair-base").textContent = `${winner}, ${loser}`;
+      byId("pair-offset").textContent = `${high / 10}, ${low / 10}`;
+      byId("base-p").textContent = probability;
+      byId("offset-p").textContent = shifted;
+      byId("comparison").textContent = `Both pairs have a gap of ${gap}. At temperature ${temperature}, both give ${shifted}.`;
+    }
+
     function update() {
       const errors = [];
       numbers.forEach((field, index) => {
@@ -294,6 +326,12 @@
       });
       const invalid = errors.length > 0;
       byId("swap").disabled = invalid;
+      byId("shift").disabled = invalid;
+      byId("shift-result").hidden = invalid || !comparing;
+      byId("shift").setAttribute("aria-expanded", String(!invalid && comparing));
+      if (numbers.slice(0, 2).some(input => input.validity.rangeOverflow)) {
+        errors.push("For a common shift, press Reset and then Compare +100.");
+      }
       byId("error").hidden = !invalid;
       byId("error").textContent = errors.join(" ");
       byId("calculation").hidden = invalid;
@@ -313,6 +351,7 @@
       byId("compact").textContent = byId("probability").textContent = probability;
       byId("original").textContent = probability;
       byId("swapped").textContent = sigmoid(-x).toFixed(6);
+      if (comparing) compareShift(winner, loser, temperature, probability);
       plot(x);
     }
 
@@ -339,7 +378,13 @@
       preset.value = "";
       update();
     });
+    byId("shift").addEventListener("click", () => {
+      comparing = !comparing;
+      update();
+      if (comparing) byId("shift-result").scrollIntoView({block: "nearest"});
+    });
     byId("reset").addEventListener("click", () => {
+      comparing = false;
       preset.value = "gap-two";
       applyPreset();
     });

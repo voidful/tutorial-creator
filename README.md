@@ -103,6 +103,8 @@ chapter, page and records in [the source fixture](examples/source-ir.jsonl).
 No PDF or external service is needed.
 
 1. Predict what happens when both rewards increase by the same amount.
+   Press **Compare +100** to compare 2, 0 with 102, 100 at the same
+   temperature. The base controls stay within their specified range of −8 to 8.
 2. Change **Winner reward** from 2 to 1. The probability changes from 0.880797
    to 0.731059. Select **Same gap, shifted by 4** to recover the original result.
 3. Press **Swap** for 0.119203. **Reset** restores the original inputs.

@@ -98,6 +98,27 @@ limitations in plain language. Distinguish completion of the requested scope
 from full-book coverage and from publication. A static HTML check does not prove
 model correctness, browser accessibility, source fidelity, or learner outcomes.
 
+## Decision list
+
+When you deliver, list the choices you made that the user did not specify, so they
+can check them before building on the result.
+
+- Put the choice with the most effect on the result first. Number each decision,
+  letter the alternatives, and mark the one you used.
+- Include definitions, scope, and edge cases you filled in, not only matters of style.
+- When the user replies "1b, 3a", change those items and whatever depends on them.
+  Leave the rest as it is, and say what changed.
+- Skip choices that do not affect the result. If you decided nothing for the user,
+  leave the list out.
+
+Example:
+
+- `1. Learner: a. knows basic probability (used) / b. no statistics background`
+- `2. Coverage: a. chapters 1 to 3 (used) / b. the whole source`
+- `3. Lab: a. one interactive plot (used) / b. static worked example only`
+
+Unknown permissions stay unresolved. Do not present them as a settled option.
+
 ## Additional references
 
 Load the relevant resource when a decision needs it; follow further links only

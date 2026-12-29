@@ -2,6 +2,14 @@
 
 All notable changes to this skill bundle are documented here.
 
+## Unreleased
+
+### Added
+
+- Deliveries now include a decision list: numbered choices the user did not
+  specify, lettered alternatives, most influential first. A reply such as
+  "1b, 3a" changes only those items.
+
 ## 0.3.0 - 2026-09-07
 
 ### Changed

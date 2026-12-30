@@ -8,6 +8,8 @@ claims have citations and whose interactions explain a mechanism. Choose a
 structure that fits the subject: a proof studio for a derivation, a systems map
 for architecture, or a workflow debugger for an operational procedure.
 
+[Examples](examples) · [Skill instructions](SKILL.md) · [Documentation](references)
+
 ## Install and start
 
 Install with the [Skills CLI](https://github.com/vercel-labs/skills):
